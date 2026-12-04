@@ -351,3 +351,9 @@ The next stage is planned study toward deeper **machine learning and deep learni
   <strong>Understand the idea. Implement the workflow. Verify the result.</strong><br>
   <sub>MONTH 01 · PYTHON / MATHEMATICS / SCIENTIFIC COMPUTING / ML FOUNDATIONS</sub>
 </p>
+
+<p align="center">
+  <strong>CHETANAYBUILDER</strong><br>
+  <em>Future AI Founder</em><br>
+  <sub>Learning with purpose · building toward what’s next</sub>
+</p>
