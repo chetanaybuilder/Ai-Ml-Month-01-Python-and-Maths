@@ -19,6 +19,20 @@ The weekly project uses scikit-learn's Olivetti Faces dataset to explore dimensi
 
 The dataset is obtained through `fetch_olivetti_faces`; the first run may require network access, while later runs may use scikit-learn's local cache.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    DATA["Fetch Olivetti Faces"] --> SAMPLES["Save sample-face image"]
+    DATA --> SPLIT["Stratified 75/25 split"]
+    SPLIT --> LOOP["Evaluate component counts<br/>10, 20, 30, 50, 100"]
+    LOOP --> SCALE["StandardScaler"]
+    SCALE --> PCA["PCA"]
+    PCA --> KNN["3-neighbor KNN"]
+    KNN --> ACC["Held-out accuracy"]
+    ACC --> PLOT["Accuracy-by-components plot"]
+```
+
 ## Technical Concepts
 
 - PCA and dimensionality reduction

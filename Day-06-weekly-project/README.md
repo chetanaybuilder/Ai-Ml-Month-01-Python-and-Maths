@@ -19,6 +19,18 @@ The weekly project combines the month's early Python topics in a small modular a
 
 The storage helper currently returns an empty list when the file is absent, invalid JSON, or an `OSError`; malformed stored data can therefore appear as an empty tracker rather than surfacing an error.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    U["User input"] --> CLI["main.py menu"]
+    CLI --> OP["trackers/operation.py"]
+    OP --> STORE["trackers/storage.py"]
+    STORE --> JSON["data/session.json"]
+    OP --> STATS["trackers/statistics.py"]
+    STATS --> SUMMARY["Summary shown in the CLI"]
+```
+
 ## Technical Concepts
 
 - Modular Python package design
@@ -28,7 +40,8 @@ The storage helper currently returns an empty list when the file is absent, inva
 
 ## Technologies Used
 
-- Python standard library only (`json`, `pathlib`, `unittest`, and related modules)
+- Python standard library (`json`, `pathlib`, `unittest`, and related modules)
+- `requirements.txt` declares `pytest>=8.0.0`, but the application and existing tests do not import pytest; the documented `unittest` command does not require it.
 
 ## Project Structure
 
@@ -56,7 +69,7 @@ From this directory:
 python main.py
 ```
 
-The project uses only the standard library, so no package installation is needed. Run its tests with:
+The application and tests use the standard library, so no package installation is needed for these commands. Although the manifest declares pytest, the current tests use `unittest`. Run them with:
 
 ```bash
 python -m unittest discover -s tests

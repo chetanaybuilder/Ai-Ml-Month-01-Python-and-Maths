@@ -17,6 +17,22 @@ This folder connects matrix operations to a basic regression calculation. The ex
 
 `Project-01-Matrix-Multiplication/Matrix.py` multiplies two 2×2 matrices using `np.matmul`. `Project-02-Linear-Regression/Linear.py` constructs a two-column design matrix from five house-size observations, solves for coefficients using `np.linalg.solve(X.T @ X, X.T @ y)`, predicts on the same samples and on a 1,000-unit input, and sums squared residuals. The small regression example does not reserve a test set.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    A["2x2 matrices"] --> MAT["np.matmul"]
+    B["2x2 matrices"] --> MAT
+    MAT --> PRODUCT["Printed matrix product"]
+
+    X["House-size samples"] --> DESIGN["Design matrix with intercept"]
+    DESIGN --> SOLVE["Solve normal equation"]
+    Y["Observed prices"] --> SOLVE
+    SOLVE --> COEF["Regression coefficients"]
+    COEF --> PRED["Predictions"]
+    PRED --> ERROR["Sum squared residuals"]
+```
+
 ## Technical Concepts
 
 - Matrix dimensions and matrix products
@@ -29,7 +45,7 @@ This folder connects matrix operations to a basic regression calculation. The ex
 - Python
 - NumPy
 
-The supplied `requirements.txt` also lists Pandas and Matplotlib; these two scripts import NumPy only.
+The supplied `requirements.txt` lists NumPy only. These scripts import NumPy and use no Pandas or Matplotlib.
 
 ## Project Structure
 

@@ -17,6 +17,18 @@ The project explores how model complexity affects predictions on held-out data. 
 
 `main.py` creates 100 input values from -3 to 3 and sets the target to `x² + 3x + 5 + noise`, where the noise is sampled from a normal distribution with standard deviation 3. It uses an 80/20 split and fits degree-1, degree-3, and degree-15 polynomial pipelines. It evaluates each on the test set and saves a plot and MSE text file under `result/`.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    DATA["Seeded synthetic quadratic samples"] --> SPLIT["80/20 train/test split"]
+    SPLIT --> MODELS["Fit degree 1, 3, and 15 pipelines"]
+    MODELS --> SCORE["Calculate held-out MSE"]
+    MODELS --> CURVES["Generate fitted curves"]
+    SCORE --> MSE["result/mse_scores.txt"]
+    CURVES --> PLOT["result/bias_variance_tradeoff.png"]
+```
+
 ## Technical Concepts
 
 - Polynomial feature expansion and linear regression

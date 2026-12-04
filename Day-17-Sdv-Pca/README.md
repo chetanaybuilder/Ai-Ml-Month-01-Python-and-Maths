@@ -17,6 +17,22 @@ The script explores two related linear-algebra techniques: singular value decomp
 
 `main.py` loads scikit-learn's digits data. It reconstructs the first image using the top three singular components, then reduces the dataset from 64 features to 10 PCA components and reconstructs the first sample. The script saves a three-panel comparison figure and prints feature counts and PCA variance retained.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    DATA["Digits dataset"] --> IMAGE["First 8x8 image"]
+    IMAGE --> SVD["SVD: retain 3 components"]
+    SVD --> RECON["Low-rank reconstruction"]
+
+    DATA --> FLAT["Flatten images: 64 features"]
+    FLAT --> PCA["PCA: reduce to 10 components"]
+    PCA --> INVERSE["Inverse-transform first sample"]
+
+    RECON --> FIG["Comparison figure"]
+    INVERSE --> FIG
+```
+
 ## Technical Concepts
 
 - Matrix factorization: SVD

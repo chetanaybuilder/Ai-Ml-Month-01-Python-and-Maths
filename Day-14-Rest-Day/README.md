@@ -26,11 +26,19 @@ Day 14 is a scheduled break for recovery and review after the six project days f
 
 The projects progress from modular file processing to scientific Python and basic data analysis. They introduce lazy iteration, decorators, array operations, tabular transformations, profiling, and visualization.
 
-## Concepts to Revisit
+## Technical Difficulties and Limitations
 
-- Day 10's filtering timings compare a Python result list with a NumPy boolean mask, so the operations are not equivalent.
-- Day 13's plotting module writes to `charts/` without creating that directory and performs work during import.
-- Review the distinction between profiling a program and benchmarking a selected operation.
+The repository does not record personal difficulties from the week. The implementations do show two practical issues: Day 10's filtering timings compare different output forms, and Day 13 writes charts into a directory it does not create. Day 13 also performs analysis work during module import.
+
+## Knowledge Consolidated
+
+The week's work links efficient record processing with array and table transformations. It also distinguishes a timed operation from profiling a program and connects analysis steps to saved visual outputs.
+
+## Concepts to Revisit and Practice
+
+- Make the Day 10 filtering outputs equivalent before comparing elapsed times, and repeat measurements to account for noise.
+- Create the Day 13 output directory explicitly and keep execution behind a main guard to avoid import-time work.
+- Compare profiling a complete program with benchmarking one controlled operation.
 
 ## Next Week's Direction
 

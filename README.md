@@ -28,6 +28,7 @@ Month 01 builds from Python programming into scientific computing, mathematical 
 | Original learning month | 25 days: 22 project entries and three rest/review days |
 | Recovery points | Day 7 after Days 1–6; Day 14 after Days 8–13; Day 21 after Days 15–20 |
 | Follow-up documentation | Day 26 repository review; Day 27 month-end review |
+| Repository inventory | 27 day folders, 28 READMEs, 43 Python files, two test modules with eight cases |
 
 > **Engineering philosophy:** Understand the mathematics. Implement the idea. Test the result. Document the limitations.
 
@@ -234,9 +235,11 @@ The 22 project days include small command-line programs, file and JSON workflows
 ### Challenges and areas to revisit
 
 - Day 6's storage helper can return an empty list after some read or JSON errors.
+- Day 6's manifest declares pytest, while its application and tests use the standard library.
 - Day 10 compares non-equivalent filtering outputs in its timing exercise.
 - Day 13's plotting script expects a `charts/` directory to exist.
-- Day 15 calculates a top-five ranking but currently prints only one result.
+- Day 15 opens `data/sentences.txt`, but the checked-in input is at the project root; its ranking loop also prints only one result.
+- Day 16 evaluates its small regression fit on the same samples used to estimate the parameters.
 - Day 19's stochastic update is not seeded, which limits repeatability.
 
 These are source observations, not changes made by this documentation update. The audit did not execute project programs or reproduce runtime metrics.

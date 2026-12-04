@@ -19,6 +19,20 @@ This weekly project applies the data-handling and numerical-computing topics fro
 
 The visualization module saves files under `charts/` but does not create that directory. A fresh checkout therefore needs the directory created before running `main.py`. The benchmark is a single run, not a controlled performance study.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    CSV["data/dataset.csv"] --> ANALYSIS["analysis.py<br/>Pandas summaries"]
+    DATA["One million integers"] --> TIMING["vectorization.py<br/>Python and NumPy timing"]
+    ANALYSIS --> VIS["visualization.py<br/>Matplotlib charts"]
+    TIMING --> VIS
+    VIS --> OUT["charts/*.png"]
+    MAIN["main.py"] --> ANALYSIS
+    MAIN --> TIMING
+    MAIN --> VIS
+```
+
 ## Technical Concepts
 
 - Pandas inspection, datetime conversion, `groupby`, and `agg`

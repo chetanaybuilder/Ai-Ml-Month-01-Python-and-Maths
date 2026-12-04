@@ -26,12 +26,20 @@ Day 21 is reserved for rest and consolidation after Days 15–20. No new project
 
 The work links mathematical ideas to small implementations: vector representations for text, matrix algebra for regression, low-dimensional representations, gradient calculations, iterative optimization, and a supervised classification pipeline.
 
-## Concepts to Revisit
+## Technical Difficulties and Limitations
 
-- Day 15 calculates a ranking but currently prints only one result because the output statements sit outside the loop.
-- Day 16 evaluates its regression fit on the same small examples used to estimate parameters.
-- Day 19's stochastic update is unseeded and can vary between runs.
-- Day 20 reports accuracy for one fixed split; repeated evaluation would better characterize variation.
+The repository does not record personal difficulties from the week. Source review identifies several limitations: Day 15 expects its sentence file under `data/` although the checked-in file is at the project root, and its output loop displays only one ranked result; Day 16 evaluates on its fitting examples; Day 19 is unseeded; Day 20 reports one holdout split.
+
+## Knowledge Consolidated
+
+The projects connect vector-space text search and matrix-based regression with SVD/PCA, gradient calculations, iterative optimization, and a PCA-plus-KNN classification workflow. They also show that data paths, evaluation design, and repeatability are part of an experiment's engineering.
+
+## Concepts to Revisit and Practice
+
+- Align Day 15's expected input path with the tracked file, test empty queries, and verify that every ranked result is printed.
+- Separate Day 16 fitting and evaluation data before interpreting prediction error.
+- Seed or repeat Day 19's stochastic experiments to assess variability.
+- Compare Day 20 across repeated stratified splits and against a consistent baseline.
 
 ## Next Week's Direction
 

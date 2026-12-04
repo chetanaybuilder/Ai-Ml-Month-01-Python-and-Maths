@@ -26,11 +26,19 @@ Day 7 is reserved for recovery and consolidation after the first six project day
 
 The work moves from single-file interactive scripts to reusable modules and a small file-backed application. Across the week, the projects exercise input boundaries, data transformation, object state, JSON storage, and testable functions.
 
-## Concepts to Revisit
+## Technical Difficulties and Limitations
 
-- The guessing game currently continues after a correct guess; review loop termination.
-- The log parser reads all lines and classifies by substring; revisit scalable parsing and record formats.
-- The study tracker treats some storage errors as empty data; review how persistence errors should be surfaced.
+The repository does not record personal difficulties from the week. Source review does expose several issues worth understanding: Day 1 continues after a correct guess, Day 3 reads all log lines and classifies severity by substring, and Day 6 treats some storage errors as an empty tracker.
+
+## Knowledge Consolidated
+
+The first six days connect input validation and control flow to text processing, object state, JSON persistence, modular structure, and unit tests. These projects also show how input and file boundaries affect program reliability.
+
+## Concepts to Revisit and Practice
+
+- Add a focused test for the guessing game's correct-answer termination path.
+- Compare whole-file parsing with incremental processing and use explicit log fields where available.
+- Distinguish a missing session file from malformed JSON and other storage failures.
 
 ## Next Week's Direction
 

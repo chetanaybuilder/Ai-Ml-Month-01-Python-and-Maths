@@ -17,6 +17,16 @@ The project separates reading, processing, and saving logs. Its generator yields
 
 `src/genrator.py` checks that the input path exists and yields its lines. `src/processor.py` ignores blank lines and lines beginning with `#`, counts remaining records, and recognizes `INFO`, `WARNING`, or `ERROR` among the first three whitespace-separated fields. `src/storage.py` writes the result. The filename `genrator.py` is the spelling used by the source and import.
 
+## Technical Architecture
+
+```mermaid
+flowchart LR
+    FILE["data/sample.log"] --> GEN["genrator.py<br/>yield lines"]
+    GEN --> PROC["processor.py<br/>filter and count"]
+    PROC --> STORE["storage.py<br/>serialize JSON"]
+    STORE --> REPORT["report.json"]
+```
+
 ## Technical Concepts
 
 - Generator functions and lazy iteration
