@@ -1,12 +1,6 @@
 
 <p align="center">
-  <a href="https://chetanaybuilder.github.io/Ai-Ml-Month-01-Python-and-Maths/" title="Launch the live 3D WebGL banner">
-    <img src="assets/hero-banner.png" alt="Launch the live 3D AI and machine-learning banner: a faceted core, orbital rings, luminous data nodes, and Month 01 Python and mathematics" width="900">
-  </a>
-</p>
-
-<p align="center">
-  <sub>Static preview · <a href="https://chetanaybuilder.github.io/Ai-Ml-Month-01-Python-and-Maths/">Launch the live 3D experience</a></sub>
+  <img src="assets/hero-banner.gif" alt="Looping 3D-style AI and machine-learning banner with a luminous geometric core, orbiting rings, and Month 01 Python and mathematics" width="900">
 </p>
 
 <p align="center">
@@ -72,7 +66,7 @@ Month 01 builds from Python programming into scientific computing, mathematical 
 
 ## 02 / The Research Path
 
-The hero is a static PNG poster of a 3D-rendered scene. GitHub does not run WebGL or JavaScript in a README, so the banner is not a live or interactive 3D animation. The diagrams below are static Mermaid graphics.
+The hero is a looping animated GIF of a geometric computational core and orbiting data-like structures. GitHub can display the animation, but it does not run WebGL or JavaScript inside README content. The diagrams below are static Mermaid graphics. GitHub controls the rendered font family, so this README uses its native typography, headings, tables, and restrained HTML.
 
 ```mermaid
 flowchart LR
@@ -95,12 +89,6 @@ flowchart LR
     class L ml;
     class E engineering;
 ```
-
-### Live 3D banner and typography
-
-GitHub does not run WebGL inside README content, so the image above is a static preview that links to the real-time 3D scene in [`docs/index.html`](docs/index.html). To publish the scene, enable GitHub Pages for this repository: **Settings → Pages → Deploy from a branch → `main` / `docs`**. Once published, the banner opens the animated WebGL experience.
-
-GitHub controls the rendered font family. This README uses GitHub's native typography, headings, tables, and restrained HTML for a consistent, readable layout rather than relying on unsupported custom fonts or CSS.
 
 ## 03 / Learning Stages
 
