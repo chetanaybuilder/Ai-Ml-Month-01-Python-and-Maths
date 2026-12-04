@@ -1,10 +1,10 @@
 
 <p align="center">
-  <img src="assets/hero-banner.gif" alt="Animated AI and machine-learning banner with a rotating faceted 3D core, colorful orbital rings, luminous data nodes, and the Month 01 Python and mathematics title" width="900">
+  <img src="assets/hero-banner.png" alt="Static 3D-rendered AI and machine-learning scene with a faceted core, colored orbital rings, luminous data nodes, and the Month 01 Python and mathematics title" width="900">
 </p>
 
 <p align="center">
-  <sub>Procedurally rendered 3D loop · <a href="assets/hero-banner.png">View the static poster</a></sub>
+  <sub>3D-rendered poster · GitHub displays this README banner as a static image</sub>
 </p>
 
 <p align="center">
@@ -70,7 +70,7 @@ Month 01 builds from Python programming into scientific computing, mathematical 
 
 ## 02 / The Research Path
 
-The banner is a rendered GIF: a faceted icosahedron, three colored orbital rings, and luminous data nodes rotate as a pre-rendered animation. It does not rely on JavaScript, custom CSS, or live WebGL. The diagrams below are static Mermaid graphics.
+The hero is a static PNG poster of a 3D-rendered scene. GitHub does not run WebGL or JavaScript in a README, so the banner is not a live or interactive 3D animation. The diagrams below are static Mermaid graphics.
 
 ```mermaid
 flowchart LR
@@ -94,9 +94,11 @@ flowchart LR
     class E engineering;
 ```
 
-### About video playback
+### Banner and typography
 
-GitHub README rendering does not provide a reliable portable player for externally hosted video. This page uses an original, checked-in animated GIF and its static PNG fallback; the GIF is not a video player. See [GitHub's file-attachment guidance](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
+GitHub READMEs do not run WebGL or JavaScript, and do not provide a reliable inline player for an external video banner. The hero above is therefore the checked-in static 3D render, not a live 3D scene or a video player. No hosted animation URL was provided, so this page does not claim to show one. If an actual 3D video is hosted later, this poster can link to it; playback would happen on the video host.
+
+GitHub controls the rendered font family. This README uses GitHub's native typography, headings, tables, and restrained HTML for a consistent, readable layout rather than relying on unsupported custom fonts or CSS.
 
 ## 03 / Learning Stages
 
