@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050713">
+  <meta name="description" content="An animated 3D visualization for AI / ML Engineering — Month 01: Python and Mathematics.">
+  <link rel="icon" href="data:,">
+  <title>AI / ML Engineering — Month 01</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #050713;
+      color: #f5f7ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #9da8c5;
+      --line: rgba(179, 197, 255, .18);
+      --cyan: #66e9ff;
+      --violet: #aa85ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-width: 320px; min-height: 100%; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 74% 48%, rgba(52, 33, 141, .23), transparent 38%),
+        radial-gradient(ellipse at 53% 54%, rgba(13, 105, 173, .14), transparent 45%),
+        #050713;
+    }
+
+    a { color: inherit; }
+
+    .scene,
+    .fallback,
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene { z-index: 0; display: block; }
+
+    .fallback {
+      z-index: 0;
+      display: block;
+      object-fit: cover;
+      object-position: 64% center;
+      opacity: .46;
+    }
+
+    .atmosphere {
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(5, 7, 19, .98) 0%, rgba(5, 7, 19, .87) 32%, rgba(5, 7, 19, .24) 68%, rgba(5, 7, 19, .42) 100%),
+        linear-gradient(0deg, rgba(5, 7, 19, .92), transparent 22%, transparent 78%, rgba(5, 7, 19, .62));
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: clamp(22px, 4vw, 56px) clamp(22px, 6vw, 88px) 28px;
+    }
+
+    .topbar,
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f3f5ff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(102, 233, 255, .48);
+      border-radius: 50%;
+      color: var(--cyan);
+      box-shadow: 0 0 24px rgba(62, 211, 255, .16), inset 0 0 14px rgba(62, 211, 255, .1);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .sequence {
+      color: #9da8c5;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    main {
+      display: flex;
+      align-items: center;
+      padding: 5vh 0 8vh;
+    }
+
+    .hero-copy {
+      width: min(660px, 55vw);
+      animation: rise-in 900ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(54px, 7.4vw, 112px);
+      font-weight: 650;
+      letter-spacing: -.075em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+
+    h1 span { display: block; }
+
+    .gradient-word {
+      padding: .08em 0 .14em;
+      background: linear-gradient(105deg, #f8fbff 8%, #a9eaff 42%, #a78aff 82%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 460px;
+      margin: 27px 0 0;
+      color: #c1c9de;
+      font-size: clamp(15px, 1.35vw, 18px);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: rgba(12, 17, 39, .62);
+      color: #edf4ff;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(102, 233, 255, .7);
+      background: rgba(18, 30, 63, .82);
+    }
+
+    .button-primary {
+      border-color: rgba(102, 233, 255, .58);
+      background: linear-gradient(105deg, rgba(19, 122, 176, .83), rgba(96, 59, 174, .83));
+      box-shadow: 0 8px 30px rgba(36, 119, 204, .18);
+    }
+
+    .button:focus-visible,
+    .brand:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    .arrow { color: var(--cyan); font-size: 16px; }
+
+    .bottom-bar {
+      min-height: 45px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .topics,
+    .render-status {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .topics strong { color: #e8ecfa; font-weight: 600; }
+
+    .render-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: right;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #53edbd;
+      box-shadow: 0 0 12px rgba(83, 237, 189, .78);
+    }
+
+    .render-status[data-state="fallback"] .status-dot {
+      background: #ffc277;
+      box-shadow: 0 0 12px rgba(255, 194, 119, .65);
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      body { overflow: auto; }
+
+      .atmosphere {
+        background:
+          linear-gradient(180deg, rgba(5, 7, 19, .66), rgba(5, 7, 19, .72) 43%, rgba(5, 7, 19, .96) 78%),
+          linear-gradient(90deg, rgba(5, 7, 19, .35), transparent, rgba(5, 7, 19, .35));
+      }
+
+      .page {
+        min-height: 100svh;
+        grid-template-rows: auto 1fr auto;
+        padding: 20px 22px 22px;
+      }
+
+      .sequence { font-size: 8px; letter-spacing: .13em; }
+      .brand { font-size: 9px; letter-spacing: .13em; }
+      .brand-mark { width: 30px; height: 30px; }
+
+      main {
+        min-height: 660px;
+        align-items: flex-start;
+        padding: 16vh 0 18vh;
+      }
+
+      .hero-copy { width: 100%; }
+      .eyebrow { margin-bottom: 20px; font-size: 9px; }
+      h1 { font-size: clamp(48px, 13vw, 78px); }
+      .subtitle { max-width: 390px; margin-top: 22px; font-size: 15px; }
+      .actions { margin-top: 24px; }
+      .button { min-height: 44px; padding: 0 13px; font-size: 9px; }
+      .bottom-bar { align-items: flex-end; }
+      .topics, .render-status { max-width: 48%; font-size: 8px; letter-spacing: .1em; }
+      .fallback { object-position: 60% center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+  <img class="fallback" id="fallback" src="hero-poster.png" alt="">
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths" aria-label="Open the Month 01 repository">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>Independent Learning Lab</span>
+      </a>
+      <div class="sequence">Research sequence&nbsp; / &nbsp;01—27</div>
+    </header>
+
+    <main>
+      <section class="hero-copy" aria-labelledby="hero-title">
+        <p class="eyebrow">Python · Mathematics · Machine Learning</p>
+        <h1 id="hero-title">
+          <span>AI / ML</span>
+          <span class="gradient-word">Engineering</span>
+        </h1>
+        <p class="subtitle">Month 01 — Python and Mathematics. A foundation built from working code, numerical experiments, and the ideas behind machine learning.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths">
+            Explore the learning journey <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <button class="button" id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-bar">
+      <div class="topics"><strong>FOUNDATIONS</strong> &nbsp; Python / Linear Algebra / Scientific Computing / ML</div>
+      <div class="render-status" id="render-status" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Initializing WebGL scene</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    const canvas = document.querySelector("#scene");
+    const fallback = document.querySelector("#fallback");
+    const status = document.querySelector("#render-status");
+    const statusText = document.querySelector("#status-text");
+    const motionToggle = document.querySelector("#motion-toggle");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function showFallback(message) {
+      canvas.style.display = "none";
+      fallback.style.display = "block";
+      status.dataset.state = "fallback";
+      statusText.textContent = message;
+      motionToggle.disabled = true;
+      motionToggle.textContent = "Motion unavailable";
+    }
+
+    try {
+      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.22;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 100);
+      const composition = new THREE.Group();
+      scene.add(composition);
+
+      const ambient = new THREE.AmbientLight(0x9bb7ff, 1.5);
+      scene.add(ambient);
+      const cyanLight = new THREE.PointLight(0x38dfff, 42, 18, 2);
+      cyanLight.position.set(-2.2, 2.5, 3.2);
+      scene.add(cyanLight);
+      const violetLight = new THREE.PointLight(0x884cff, 55, 20, 2);
+      violetLight.position.set(2.5, -1.5, -2);
+      scene.add(violetLight);
+      const warmLight = new THREE.PointLight(0xff5ebc, 18, 15, 2);
+      warmLight.position.set(1, 3, 1);
+      scene.add(warmLight);
+
+      const coreGeometry = new THREE.IcosahedronGeometry(1.12, 1);
+      const core = new THREE.Mesh(coreGeometry, new THREE.MeshPhysicalMaterial({
+        color: 0x4267ff,
+        emissive: 0x23106f,
+        emissiveIntensity: 1.05,
+        metalness: 0.76,
+        roughness: 0.23,
+        clearcoat: 1,
+        clearcoatRoughness: 0.14,
+        flatShading: true
+      }));
+      composition.add(core);
+
+      const coreEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(coreGeometry),
+        new THREE.LineBasicMaterial({ color: 0x8beeff, transparent: true, opacity: 0.8 })
+      );
+      coreEdges.scale.setScalar(1.006);
+      composition.add(coreEdges);
+
+      const innerGeometry = new THREE.IcosahedronGeometry(0.72, 1);
+      const innerMesh = new THREE.Mesh(innerGeometry, new THREE.MeshBasicMaterial({
+        color: 0x7d58ff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.17
+      }));
+      innerMesh.rotation.set(0.3, 0.1, 0.4);
+      composition.add(innerMesh);
+
+      const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.48, 1),
+        new THREE.MeshBasicMaterial({ color: 0x54dfff, wireframe: true, transparent: true, opacity: 0.085 })
+      );
+      composition.add(shell);
+
+      const orbitSpecs = [
+        { radius: 1.87, color: 0x52eaff, tilt: [0.85, 0.2, 0.12], speed: 0.72, phase: 0.2, size: 0.075 },
+        { radius: 2.16, color: 0xaa72ff, tilt: [1.32, 0.68, 0.42], speed: -0.48, phase: 2.3, size: 0.062 },
+        { radius: 2.42, color: 0xff70bc, tilt: [0.28, 1.04, 0.9], speed: 0.32, phase: 4.1, size: 0.052 }
+      ];
+      const orbiters = [];
+
+      for (const spec of orbitSpecs) {
+        const orbit = new THREE.Group();
+        orbit.rotation.set(...spec.tilt);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(spec.radius, 0.009, 8, 220),
+          new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.75 })
+        );
+        orbit.add(ring);
+
+        const glowRing = new THREE.Mesh(
+          new THREE.TorusGeometry(spec.radius, 0.035, 6, 220),
+          new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.075, side: THREE.DoubleSide })
+        );
+        orbit.add(glowRing);
+
+        const satellite = new THREE.Mesh(
+          new THREE.SphereGeometry(spec.size, 20, 16),
+          new THREE.MeshBasicMaterial({ color: spec.color })
+        );
+        orbit.add(satellite);
+        composition.add(orbit);
+        orbiters.push({ orbit, satellite, spec });
+      }
+
+      const nodePositions = [];
+      const nodeCount = 34;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < nodeCount; i += 1) {
+        const y = 1 - (i / (nodeCount - 1)) * 2;
+        const radius = Math.sqrt(1 - y * y);
+        const angle = goldenAngle * i;
+        nodePositions.push(
+          Math.cos(angle) * radius * 1.57,
+          y * 1.57,
+          Math.sin(angle) * radius * 1.57
+        );
+      }
+
+      const networkPositions = [];
+      for (let i = 0; i < nodeCount; i += 1) {
+        for (let j = i + 1; j < nodeCount; j += 1) {
+          const a = i * 3;
+          const b = j * 3;
+          const dx = nodePositions[a] - nodePositions[b];
+          const dy = nodePositions[a + 1] - nodePositions[b + 1];
+          const dz = nodePositions[a + 2] - nodePositions[b + 2];
+          if (dx * dx + dy * dy + dz * dz < 0.62) {
+            networkPositions.push(
+              nodePositions[a], nodePositions[a + 1], nodePositions[a + 2],
+              nodePositions[b], nodePositions[b + 1], nodePositions[b + 2]
+            );
+          }
+        }
+      }
+
+      const networkGeometry = new THREE.BufferGeometry();
+      networkGeometry.setAttribute("position", new THREE.Float32BufferAttribute(networkPositions, 3));
+      composition.add(new THREE.LineSegments(
+        networkGeometry,
+        new THREE.LineBasicMaterial({ color: 0x668dff, transparent: true, opacity: 0.22 })
+      ));
+
+      const nodeGeometry = new THREE.BufferGeometry();
+      nodeGeometry.setAttribute("position", new THREE.Float32BufferAttribute(nodePositions, 3));
+      composition.add(new THREE.Points(
+        nodeGeometry,
+        new THREE.PointsMaterial({ color: 0x8beeff, size: 0.035, transparent: true, opacity: 0.9, sizeAttenuation: true })
+      ));
+
+      let seed = 72419;
+      const random = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+      const starPositions = [];
+      const starColors = [];
+      for (let i = 0; i < 1100; i += 1) {
+        starPositions.push(
+          (random() - 0.5) * 18,
+          (random() - 0.5) * 11,
+          -2 - random() * 9
+        );
+        const color = new THREE.Color().setHSL(0.54 + random() * 0.2, 0.72, 0.55 + random() * 0.34);
+        starColors.push(color.r, color.g, color.b);
+      }
+      const starGeometry = new THREE.BufferGeometry();
+      starGeometry.setAttribute("position", new THREE.Float32BufferAttribute(starPositions, 3));
+      starGeometry.setAttribute("color", new THREE.Float32BufferAttribute(starColors, 3));
+      const stars = new THREE.Points(
+        starGeometry,
+        new THREE.PointsMaterial({ size: 0.018, vertexColors: true, transparent: true, opacity: 0.76, sizeAttenuation: true })
+      );
+      scene.add(stars);
+
+      function makeGlyph(text, color) {
+        const art = document.createElement("canvas");
+        art.width = 256;
+        art.height = 128;
+        const context = art.getContext("2d");
+        context.font = "600 58px system-ui, sans-serif";
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.shadowBlur = 22;
+        context.shadowColor = color;
+        context.fillStyle = color;
+        context.fillText(text, 128, 64);
+        const texture = new THREE.CanvasTexture(art);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: texture,
+          transparent: true,
+          opacity: 0.83,
+          depthWrite: false
+        }));
+        sprite.scale.set(0.82, 0.41, 1);
+        return sprite;
+      }
+
+      const glyphs = [
+        { text: "Σ", color: "#7cecff", position: [-2.42, 1.18, 0.15] },
+        { text: "∇", color: "#b494ff", position: [2.4, 1.06, -0.2] },
+        { text: "PCA", color: "#ff85ca", position: [-2.4, -1.18, -0.1] },
+        { text: "AᵀA", color: "#82aaff", position: [2.38, -1.12, 0.2] }
+      ].map(({ text, color, position }) => {
+        const sprite = makeGlyph(text, color);
+        sprite.position.set(...position);
+        composition.add(sprite);
+        return { sprite, baseY: position[1] };
+      });
+
+      camera.position.set(0.3, 0.12, 8.6);
+      camera.lookAt(0.3, 0, 0);
+
+      let paused = reducedMotion.matches;
+      let pointerX = 0;
+      let pointerY = 0;
+      let frame = 0;
+
+      function resize() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.position.z = width < 720 ? 9.2 : 8.6;
+        camera.lookAt(0.3, 0, 0);
+        camera.updateProjectionMatrix();
+        composition.position.x = width < 720 ? 0.1 : 1.38;
+        composition.position.y = width < 720 ? -0.72 : 0;
+        composition.scale.setScalar(width < 720 ? 0.72 : 1);
+      }
+
+      function animate() {
+        if (!paused) {
+          frame = requestAnimationFrame(animate);
+        }
+        const time = performance.now() * 0.001;
+
+        if (!paused) {
+          composition.rotation.y += 0.0026;
+          composition.rotation.x += (pointerY * 0.12 - composition.rotation.x) * 0.012;
+          composition.rotation.z += (pointerX * 0.1 - composition.rotation.z) * 0.012;
+          core.rotation.y += 0.0032;
+          core.rotation.x += 0.0018;
+          coreEdges.rotation.copy(core.rotation);
+          innerMesh.rotation.y -= 0.004;
+          innerMesh.rotation.x += 0.002;
+          shell.rotation.y -= 0.0011;
+
+          for (const { satellite, spec } of orbiters) {
+            const angle = time * spec.speed + spec.phase;
+            satellite.position.set(Math.cos(angle) * spec.radius, Math.sin(angle) * spec.radius, 0);
+          }
+
+          glyphs.forEach(({ sprite, baseY }, index) => {
+            sprite.position.y = baseY + Math.sin(time * 0.7 + index * 1.4) * 0.055;
+          });
+          stars.rotation.y += 0.00008;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("pointermove", (event) => {
+        pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+        pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener("resize", resize, { passive: true });
+      canvas.addEventListener("webglcontextlost", (event) => {
+        event.preventDefault();
+        showFallback("WebGL context lost — showing poster");
+      });
+
+      motionToggle.addEventListener("click", () => {
+        paused = !paused;
+        motionToggle.setAttribute("aria-pressed", String(paused));
+        motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
+        statusText.textContent = paused ? "WebGL ready · motion paused" : "Live 3D · WebGL active";
+        if (paused) {
+          cancelAnimationFrame(frame);
+          renderer.render(scene, camera);
+        } else {
+          animate();
+        }
+      });
+
+      resize();
+      motionToggle.setAttribute("aria-pressed", String(paused));
+      motionToggle.textContent = paused ? "Resume motion" : "Pause motion";
+      statusText.textContent = paused ? "WebGL ready · motion paused" : "Live 3D · WebGL active";
+      fallback.style.display = "none";
+      animate();
+    } catch (error) {
+      console.error("Unable to initialize the WebGL banner.", error);
+      showFallback("WebGL unavailable — showing poster");
+    }
+  </script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 
 <p align="center">
-  <img src="assets/hero-banner.png" alt="Static 3D-rendered AI and machine-learning scene with a faceted core, colored orbital rings, luminous data nodes, and the Month 01 Python and mathematics title" width="900">
+  <a href="https://chetanaybuilder.github.io/Ai-Ml-Month-01-Python-and-Maths/" title="Launch the live 3D WebGL banner">
+    <img src="assets/hero-banner.png" alt="Launch the live 3D AI and machine-learning banner: a faceted core, orbital rings, luminous data nodes, and Month 01 Python and mathematics" width="900">
+  </a>
 </p>
 
 <p align="center">
-  <sub>3D-rendered poster · GitHub displays this README banner as a static image</sub>
+  <sub>Static preview · <a href="https://chetanaybuilder.github.io/Ai-Ml-Month-01-Python-and-Maths/">Launch the live 3D experience</a></sub>
 </p>
 
 <p align="center">
@@ -94,9 +96,9 @@ flowchart LR
     class E engineering;
 ```
 
-### Banner and typography
+### Live 3D banner and typography
 
-GitHub READMEs do not run WebGL or JavaScript, and do not provide a reliable inline player for an external video banner. The hero above is therefore the checked-in static 3D render, not a live 3D scene or a video player. No hosted animation URL was provided, so this page does not claim to show one. If an actual 3D video is hosted later, this poster can link to it; playback would happen on the video host.
+GitHub does not run WebGL inside README content, so the image above is a static preview that links to the real-time 3D scene in [`docs/index.html`](docs/index.html). To publish the scene, enable GitHub Pages for this repository: **Settings → Pages → Deploy from a branch → `main` / `docs`**. Once published, the banner opens the animated WebGL experience.
 
 GitHub controls the rendered font family. This README uses GitHub's native typography, headings, tables, and restrained HTML for a consistent, readable layout rather than relying on unsupported custom fonts or CSS.
 
