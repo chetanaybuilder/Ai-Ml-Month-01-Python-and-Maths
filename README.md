@@ -1,9 +1,19 @@
+
 <p align="center">
-  <img src="assets/hero-banner.gif" alt="Animated AI and machine-learning banner with a rotating faceted 3D core, colorful orbital rings, luminous data nodes, and the Month 01 Python and mathematics title">
+  <img src="assets/hero-banner.gif" alt="Animated AI and machine-learning banner with a rotating faceted 3D core, colorful orbital rings, luminous data nodes, and the Month 01 Python and mathematics title" width="900">
 </p>
 
 <p align="center">
   <sub>Procedurally rendered 3D loop · <a href="assets/hero-banner.png">View the static poster</a></sub>
+</p>
+
+<p align="center">
+  <a href="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white"><img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
+  <a href="https://img.shields.io/badge/NumPy-Array%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white"><img src="https://img.shields.io/badge/NumPy-Array%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"></a>
+  <a href="https://img.shields.io/badge/Pandas-Data%20Handling-150458?style=for-the-badge&logo=pandas&logoColor=white"><img src="https://img.shields.io/badge/Pandas-Data%20Handling-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"></a>
+  <a href="https://img.shields.io/badge/Matplotlib-Visualization-11557c?style=for-the-badge&logo=matplotlib&logoColor=white"><img src="https://img.shields.io/badge/Matplotlib-Visualization-11557c?style=for-the-badge&logo=matplotlib&logoColor=white" alt="Matplotlib"></a>
+  <a href="https://img.shields.io/badge/scikit--learn-ML%20Foundations-f7931e?style=for-the-badge&logo=scikit-learn&logoColor=white"><img src="https://img.shields.io/badge/scikit--learn-ML%20Foundations-f7931e?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="scikit-learn"></a>
+  <a href="https://img.shields.io/badge/pytest-unit%20testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white"><img src="https://img.shields.io/badge/pytest-unit%20testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"></a>
 </p>
 
 <h1 align="center">AI / ML ENGINEERING</h1>
@@ -16,6 +26,30 @@
 <p align="center">
   A code-backed record of projects, experiments, recovery days, and the next steps in an engineering learning journey.
 </p>
+
+<p align="center">
+  <b>27 Days</b> · <b>22 Projects</b> · <b>3 Rest Days</b> · <b>43 Python Files</b> · <b>28 READMEs</b>
+</p>
+
+---
+
+<details>
+<summary><strong>📋 Table of Contents</strong></summary>
+
+- [01 / Month at a Glance](#01--month-at-a-glance)
+- [02 / The Research Path](#02--the-research-path)
+- [03 / Learning Stages](#03--learning-stages)
+- [04 / Engineering Projects](#04--engineering-projects)
+- [05 / Visual Evidence](#05--visual-evidence)
+- [06 / Mathematical and AI Visual Notes](#06--mathematical-and-ai-visual-notes)
+- [Day-by-day navigation](#day-by-day-navigation)
+- [07 / Month 01 Review](#07--month-01-review)
+- [08 / Technology Stack](#08--technology-stack)
+- [09 / Installation and Use](#09--installation-and-use)
+- [10 / Repository Structure](#10--repository-structure)
+- [11 / Month 02 Preview](#11--month-02-preview)
+
+</details>
 
 ---
 
@@ -30,7 +64,9 @@ Month 01 builds from Python programming into scientific computing, mathematical 
 | Follow-up documentation | Day 26 repository review; Day 27 month-end review |
 | Repository inventory | 27 day folders, 28 READMEs, 43 Python files, two test modules with eight cases |
 
-> **Engineering philosophy:** Understand the mathematics. Implement the idea. Test the result. Document the limitations.
+<blockquote>
+<strong>Engineering philosophy:</strong> Understand the mathematics. Implement the idea. Test the result. Document the limitations.
+</blockquote>
 
 ## 02 / The Research Path
 
@@ -101,13 +137,24 @@ Day 20 loads the Olivetti Faces dataset through scikit-learn; its first run may 
 
 These are checked-in project outputs, not illustrative replacements. The Day 25 result directory is named `result` (singular).
 
-| SVD and PCA reconstruction · Day 17 | Eigenfaces samples · Day 20 |
-|---|---|
-| ![Original digit, low-rank SVD reconstruction, and PCA reconstruction](Day-17-Sdv-Pca/svd_pca_comparison.png) | ![Sample faces from the checked-in Olivetti Faces output](Day-20-Weekly-project/results/sample_faces.png) |
-
-| Eigenfaces accuracy by component count · Day 20 | Polynomial regression curves · Day 25 |
-|---|---|
-| ![Checked-in accuracy-versus-components chart](Day-20-Weekly-project/results/accuracy_vs_components.png) | ![Polynomial regression curves from the checked-in experiment](Day-25-Ml-Fundamentals/result/bias_variance_tradeoff.png) |
+<table>
+  <tr>
+    <td><b>SVD and PCA reconstruction · Day 17</b></td>
+    <td><b>Eigenfaces samples · Day 20</b></td>
+  </tr>
+  <tr>
+    <td><img src="Day-17-Sdv-Pca/svd_pca_comparison.png" alt="Original digit, low-rank SVD reconstruction, and PCA reconstruction" width="400"></td>
+    <td><img src="Day-20-Weekly-project/results/sample_faces.png" alt="Sample faces from the checked-in Olivetti Faces output" width="400"></td>
+  </tr>
+  <tr>
+    <td><b>Eigenfaces accuracy by component count · Day 20</b></td>
+    <td><b>Polynomial regression curves · Day 25</b></td>
+  </tr>
+  <tr>
+    <td><img src="Day-20-Weekly-project/results/accuracy_vs_components.png" alt="Checked-in accuracy-versus-components chart" width="400"></td>
+    <td><img src="Day-25-Ml-Fundamentals/result/bias_variance_tradeoff.png" alt="Polynomial regression curves from the checked-in experiment" width="400"></td>
+  </tr>
+</table>
 
 ## 06 / Mathematical and AI Visual Notes
 
@@ -242,7 +289,9 @@ The 22 project days include small command-line programs, file and JSON workflows
 - Day 16 evaluates its small regression fit on the same samples used to estimate the parameters.
 - Day 19's stochastic update is not seeded, which limits repeatability.
 
+<blockquote>
 These are source observations, not changes made by this documentation update. The audit did not execute project programs or reproduce runtime metrics.
+</blockquote>
 
 ## 08 / Technology Stack
 
