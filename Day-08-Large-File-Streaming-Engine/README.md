@@ -1,81 +1,66 @@
-# Day 08 - Large File Streaming Engine
+# Day 08 — Log File Streaming and Summary
 
-A lightweight Python utility that reads a log file one line at a time, counts
-`INFO`, `WARNING`, and `ERROR` records, and writes the summary to a JSON report.
-The reader is a generator, so it does not need to load the entire log file into
-memory before processing.
+A standard-library example that reads log records lazily, counts severity levels, and writes a JSON report.
 
-## Features
+## Overview
 
-- Streams log records line by line.
-- Counts total records and supported severity levels.
-- Recognizes severity labels after a timestamp.
-- Ignores blank lines and `#` comment lines in the input.
-- Saves the summary as formatted JSON.
-- Uses only the Python standard library.
+The project separates reading, processing, and saving logs. Its generator yields one stripped line at a time, allowing the processor to work on an iterable without first collecting the full file.
 
-## Requirements
+## What I Learned
 
-- Python 3.8 or newer
+- Write and consume generator functions.
+- Keep input, aggregation, and output responsibilities in separate modules.
+- Filter blank/comment lines and aggregate categories.
+- Serialize a summary dictionary as JSON.
 
-There are no third-party package dependencies. The included `requirements.txt`
-is intentionally empty of package installs.
+## What I Built
 
-## Project structure
+`src/genrator.py` checks that the input path exists and yields its lines. `src/processor.py` ignores blank lines and lines beginning with `#`, counts remaining records, and recognizes `INFO`, `WARNING`, or `ERROR` among the first three whitespace-separated fields. `src/storage.py` writes the result. The filename `genrator.py` is the spelling used by the source and import.
+
+## Technical Concepts
+
+- Generator functions and lazy iteration
+- File handling and `os.path.exists`
+- Record filtering and counters
+- JSON output and module boundaries
+
+## Technologies Used
+
+- Python standard library only
+
+## Project Structure
 
 ```text
 Day-08-Large-File-Streaming-Engine/
-├── data/
-│   └── sample.log
+├── data/sample.log
 ├── src/
 │   ├── genrator.py
 │   ├── processor.py
 │   └── storage.py
 ├── main.py
 ├── report.json
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
-## Run
+## How to Run
 
-From this project directory, run:
+From this directory:
 
-```powershell
+```bash
 python main.py
 ```
 
-The script reads `data/sample.log` and creates or replaces `report.json` in the
-project directory.
+No third-party packages are required. The script uses paths relative to the current working directory.
 
-## Input format
+## Results and Output
 
-Each log record should contain one of the supported severity labels:
-`INFO`, `WARNING`, or `ERROR`. The sample uses timestamped records, for example:
+The checked-in `report.json` contains 30 recognized log records: 19 INFO, 6 WARNING, and 5 ERROR. Running the program overwrites `report.json` based on `data/sample.log`.
 
-```text
-2026-11-16 09:00:01 INFO Application started successfully
-```
+## Key Takeaways
 
-Blank lines and lines beginning with `#` are treated as comments and excluded
-from the totals.
+Generators make it possible to process a file incrementally. The current processor recognizes a limited set of severities and searches only the first three fields.
 
-## Example output
+## Next Steps
 
-For the included sample data, the generated report is:
-
-```json
-{
-  "total": 30,
-  "info": 19,
-  "warning": 6,
-  "error": 5
-}
-```
-
-## Dependency installation
-
-No installation is required beyond Python. To check the dependency manifest:
-
-```powershell
-python -m pip install -r requirements.txt
-```
+Use a parsed log format rather than positional token checks, and add tests for comments, blank lines, and unknown severities.

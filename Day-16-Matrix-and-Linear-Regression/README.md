@@ -1,123 +1,64 @@
-# AIML Day 16 Projects
+# Day 16 — Matrix Multiplication and Linear Regression
 
-A collection of foundational Artificial Intelligence & Machine Learning implementations built with **Python** and **NumPy**. This repository contains hands-on mini-projects covering matrix operations and linear regression from scratch.
+Two compact NumPy exercises: multiplying matrices and fitting a one-feature linear model with the normal equation.
 
----
+## Overview
 
-## 📂 Project Structure
+This folder connects matrix operations to a basic regression calculation. The examples use small, hard-coded arrays so the algebra is visible.
+
+## What I Learned
+
+- Apply matrix multiplication with NumPy.
+- Build a design matrix with an intercept column.
+- Solve the normal-equation system for linear-regression parameters.
+- Use fitted parameters for predictions and calculate squared error.
+
+## What I Built
+
+`Project-01-Matrix-Multiplication/Matrix.py` multiplies two 2×2 matrices using `np.matmul`. `Project-02-Linear-Regression/Linear.py` constructs a two-column design matrix from five house-size observations, solves for coefficients using `np.linalg.solve(X.T @ X, X.T @ y)`, predicts on the same samples and on a 1,000-unit input, and sums squared residuals. The small regression example does not reserve a test set.
+
+## Technical Concepts
+
+- Matrix dimensions and matrix products
+- Design matrices and intercept terms
+- Normal equations and linear systems
+- Predictions and squared residuals
+
+## Technologies Used
+
+- Python
+- NumPy
+
+The supplied `requirements.txt` also lists Pandas and Matplotlib; these two scripts import NumPy only.
+
+## Project Structure
 
 ```text
-aiml-day-16/
-├── .gitignore
-├── README.md
+Day-16-Matrix-and-Linear-Regression/
+├── Project-01-Matrix-Multiplication/Matrix.py
+├── Project-02-Linear-Regression/Linear.py
 ├── requirements.txt
-├── Project-01-Matrix-Multiplication/
-│   └── Matrix.py
-└── Project-02-Linear-Regression/
-    └── Linear.py
+└── README.md
 ```
 
----
+## How to Run
 
-## 🚀 Projects
-
-### Project-01: Matrix Multiplication (`Project-01-Matrix-Multiplication/Matrix.py`)
-
-Performs matrix multiplication of two 2×2 matrices using `numpy.matmul`.
-
-**Input matrices:**
-
-A = [[1, 2], [3, 4]]
-
-B = [[5, 6], [7, 8]]
-
-**Output:** The resulting product matrix computed via NumPy.
-
-### Project-02: Linear Regression (`Project-02-Linear-Regression/Linear.py`)
-
-Implements a simple linear regression model using the normal equation
-(`θ = (XᵀX)⁻¹Xᵀy`) with NumPy, including:
-
-- Bias/intercept term augmentation via `np.column_stack`
-- Parameter estimation using `np.linalg.solve`
-- Predictions on training data
-- Prediction for a new input (house price in Lakh)
-- Total squared error calculation
-
----
-
-## ⚙️ Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/your-username/aiml-day-16.git
-   cd aiml-day-16
-   ```
-
-2. **Create a virtual environment (recommended)**
-
-   ```bash
-   python -m venv venv
-   # Activate on Windows:
-   venv\Scripts\activate
-   # Activate on macOS/Linux:
-   source venv/bin/activate
-   ```
-
-3. **Install dependencies**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## ▶️ Usage
-
-Run any project script directly with Python:
+From this directory:
 
 ```bash
-# Project 01: Matrix Multiplication
+python -m pip install -r requirements.txt
 python Project-01-Matrix-Multiplication/Matrix.py
-
-# Project 02: Linear Regression
 python Project-02-Linear-Regression/Linear.py
 ```
 
----
+## Results and Output
 
-## 📋 Requirements
+The matrix script prints the matrix product. The regression script prints parameters, predictions, the estimated price for the hard-coded input, and total squared error. Outputs are printed to the terminal and are not saved.
 
-| Package | Purpose |
-|---------|---------|
-| `numpy` | Numerical computing, linear algebra, and array operations |
+## Key Takeaways
 
-Install all dependencies at once:
+Linear regression can be expressed using matrix operations, but the normal equation requires a solvable system and the demonstration's in-sample error is not an estimate of generalization performance.
 
-```bash
-pip install -r requirements.txt
-```
+## Next Steps
 
----
-
-## 🛠️ Tech Stack
-
-- **Language:** Python 3.14+
-- **Library:** NumPy
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests to improve these implementations.
-
----
-
-*Built for AIML Day 16 learning and practice.*
+Add shape and conditioning checks, separate training and evaluation data, and compare the normal equation with a gradient-based approach.

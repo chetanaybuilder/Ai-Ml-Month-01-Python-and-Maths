@@ -1,157 +1,63 @@
-# Day-15-Cosine-Similarity-Search-Engine
+# Day 15 — TF-IDF and Cosine-Similarity Search
 
-> A lightweight semantic sentence search engine built with Python, TF-IDF vectorization, and cosine similarity ranking.
-
-[![Python](https://img.shields.io/badge/Python-3.14-blue.svg)](https://www.python.org/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3+-orange.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
----
+A command-line text retrieval exercise that vectorizes a sentence collection and ranks it against a user query.
 
 ## Overview
 
-This project implements a document-retrieval style search engine that indexes a collection of sentences (`sentences.txt`) using **TF-IDF (Term Frequency-Inverse Document Frequency)** vectorization and retrieves the most semantically similar sentences to a user-provided query using **cosine similarity**.
+The project introduces a vector-space approach to text search using scikit-learn's TF-IDF representation and cosine similarity.
 
-It is designed as a foundational NLP/ML exercise demonstrating:
+## What I Learned
 
-* Text vectorization with TF-IDF
-* Dense vector representation of documents
-* Cosine similarity computation for ranking
-* Top-K retrieval and result display
+- Convert text documents into sparse TF-IDF vectors.
+- Transform a query using a fitted vectorizer.
+- Compare vectors with cosine similarity and sort scores to obtain ranking indices.
 
----
+## What I Built
 
-## Features
+`main.py` reads non-empty lines from `sentences.txt`, fits a `TfidfVectorizer`, prompts for a query, computes similarities, and sorts sentence indices by score. The current print statements are indented outside the ranking loop, so only the last item from the selected top-five indices is displayed. The source calculates the ranking but does not print all five results.
 
-* 🔍 **Semantic Search** – Retrieve top-K sentences most similar to a natural-language query.
-* 📊 **TF-IDF Vectorization** – Converts raw text into numerical feature vectors weighting rare, informative terms higher.
-* 📈 **Cosine Similarity Ranking** – Ranks sentences by angular proximity in vector space.
-* 🚀 **Zero Dependencies Beyond NumPy & scikit-learn** – Minimal, production-friendly stack.
-* 🧩 **Modular Codebase** – Clean separation of data loading, vectorization, querying, and display logic.
+## Technical Concepts
 
----
+- Text preprocessing and TF-IDF
+- Sparse feature matrices
+- Cosine similarity
+- NumPy sorting and ranking
 
-## Tech Stack
+## Technologies Used
 
-| Component | Technology |
-|-----------|------------|
-| Language | Python 3.14 |
-| Linear Algebra | NumPy |
-| ML / Vectorization | scikit-learn (`TfidfVectorizer`, `cosine_similarity`) |
-| Data | `sentences.txt` (1,000 curated sentences) |
-
----
+- Python
+- NumPy
+- scikit-learn (`TfidfVectorizer`, `cosine_similarity`)
 
 ## Project Structure
 
-```
+```text
 Day-15-Cosine-Similarity-Search-Engine/
-├── main.py              # Entry point: loads data, vectorizes, queries, and displays top-5 matches
-├── sentences.txt        # Corpus of 1,000 sentences (one per line)
-├── requirements.txt     # Python dependencies
-├── .gitignore           # Git ignore rules for Python projects
-└── README.md            # Project documentation (this file)
+├── main.py
+├── requirements.txt
+├── sentences.txt
+└── README.md
 ```
 
----
+## How to Run
 
-## Installation
-
-### Prerequisites
-
-* Python 3.9 or higher
-* `pip` package manager
-
-### Setup
+From this directory:
 
 ```bash
-# Clone the repository
-git clone https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths.git
-cd Ai-Ml-Month-01-Python-and-Maths/Day-15-Cosine-Similarity-Search-Engine
-
-# Create a virtual environment (recommended)
-python -m venv .venv
-source .venv/bin/activate        # Linux/macOS
-# or
-.venv\Scripts\activate           # Windows
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
----
-
-## Usage
-
-Run the search engine from the project directory:
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-You will be prompted to enter a search query:
+Enter a text query when prompted.
 
-```
-Enter your search query: artificial intelligence healthcare
-```
+## Results and Output
 
-### Example Output
+The script prints the selected sentence and its similarity score to the terminal. It does not save results. Because of the current indentation, it displays one result rather than the five indicated by the heading.
 
-```
-Top 5 similar sentence:
+## Key Takeaways
 
-Rank: 1
+TF-IDF provides a simple numeric representation for text, and cosine similarity can rank documents by direction in feature space. Output-loop placement matters: a correct ranking calculation does not guarantee that all ranked results are shown.
 
-Sentence: Machine learning is improving healthcare.
-Similarity: 0.8421
+## Next Steps
 
-Rank: 2
-
-Sentence: Artificial intelligence is transforming medical diagnosis.
-Similarity: 0.7913
-
-...
-```
-
-The engine returns the **top 5 most similar sentences** from `sentences.txt`, ranked by cosine similarity score (0.0 to 1.0, where higher = more similar).
-
----
-
-## How It Works
-
-1. **Load Corpus** – Reads `sentences.txt` into a list of cleaned, non-empty strings.
-2. **Vectorize** – `TfidfVectorizer` converts each sentence into a TF-IDF weighted vector.
-3. **Query** – User input is transformed into the same vector space using the fitted vectorizer.
-4. **Score** – `cosine_similarity` computes the cosine of the angle between the query vector and every sentence vector.
-5. **Rank** – Sentence indices are sorted in descending order of similarity (`argsort(...)[::-1]`).
-6. **Display** – The top 5 sentences are printed with their rank, text, and similarity score.
-
----
-
-## Customization
-
-* **Change top-K results:** Edit the slice `ranked_indices[:5]` in `main.py` to return more or fewer matches.
-* **Expand corpus:** Add new sentences to `sentences.txt` (one per line) and re-run.
-* **Tune vectorization:** Pass parameters to `TfidfVectorizer()` (e.g., `ngram_range`, `stop_words`, `max_df`) to alter term weighting behavior.
-
----
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-## Author
-
-**Chetanay Batta**  
-AI/ML Engineer | Python & Mathematics Enthusiast  
-Email: chetanaybatta361@gmail.com  
-GitHub: [chetanaybuilder](https://github.com/chetanaybuilder)
-
----
-
-## Acknowledgments
-
-* [scikit-learn](https://scikit-learn.org/) – TF-IDF and cosine similarity implementations
-* [NumPy](https://numpy.org/) – Numerical computing foundation
+Move the result-printing statements into the loop, handle empty or out-of-vocabulary queries, and add tests for ranking behavior.

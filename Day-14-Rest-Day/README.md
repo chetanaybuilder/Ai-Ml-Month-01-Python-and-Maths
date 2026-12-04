@@ -1,58 +1,37 @@
-# Day-14-Rest-Day
+# Week 2 — Rest & Weekly Review
 
-Rest day for the **Ai-Ml-Month-01-Python-and-Maths** learning journey.
+## Purpose
 
-This folder marks Day 14 — a scheduled break after an intensive week of learning (Day 7 through Day 13). Use this day to rest, review your notes, and let the concepts sink in before continuing with the next module.
+Day 14 is a scheduled break for recovery and review after the six project days from Day 8 through Day 13. It is not a new coding entry.
 
----
+## What I Learned This Week
 
-## Week in Review: Day 7 – Day 13
+- **Day 8:** Use a generator to read log records incrementally, filter records, aggregate severities, and write JSON.
+- **Day 9:** Wrap function calls with a decorator, preserve metadata, and track per-function state in a closure.
+- **Day 10:** Apply NumPy vectorized operations and time them against Python list operations.
+- **Day 11:** Clean CSV data with Pandas, normalize text, handle missing and out-of-range numeric values, and aggregate by group.
+- **Day 12:** Build a bar chart and use `cProfile` and `timeit` for basic performance inspection.
+- **Day 13:** Explore a sales dataset, compare one vectorized operation with a Python loop, and generate Matplotlib charts.
 
-Below is a summary of what was built and learned during Days 7–13 of the AI/ML Month 01 (Python and Maths) track.
+## What I Built This Week
 
-### Day 7 — Python Functions & Modules
-- **Built:** Reusable Python scripts using functions, default arguments, `*args`/`**kwargs`, and lambda expressions.
-- **Learned:** How to structure code with functions, scope (local vs global), importing built-in and custom modules, and the Python standard library.
+- [Day 8 — Log File Streaming and Summary](../Day-08-Large-File-Streaming-Engine/README.md)
+- [Day 9 — Smart Function Manager](../Day-09-Smart-Function-Manager/README.md)
+- [Day 10 — Python Loops and NumPy Vectorization](../Day-10-Numpy-Vectorization-Benchmark/README.md)
+- [Day 11 — Student Dataset Cleaner](../Day-11-Pandas-Student-Dataset-Cleaner/README.md)
+- [Day 12 — Matplotlib and Basic Profiling](../Day-12-Matplotlib-Profiling/README.md)
+- [Day 13 — Data Analysis and Vectorization Project](../Day-13-Weekly-Project/README.md)
 
-### Day 8 — Object-Oriented Programming (OOP)
-- **Built:** Small Python projects using classes and objects (e.g., a simple class hierarchy for ML data structures).
-- **Learned:** Classes, objects, constructors (`__init__`), instance vs class attributes, methods, inheritance, method overriding, and encapsulation.
+## Weekly Technical Progress
 
-### Day 9 — File I/O & Error Handling
-- **Built:** Scripts that read/write CSV and text files, parse data, and gracefully handle exceptions.
-- **Learned:** Opening files with `with` context managers, reading/writing text and CSV data, `try`/`except`/`finally`, custom exceptions, and logging basics.
+The projects progress from modular file processing to scientific Python and basic data analysis. They introduce lazy iteration, decorators, array operations, tabular transformations, profiling, and visualization.
 
-### Day 10 — NumPy Vectorization Benchmark
-- **Built:** `Day-10-Numpy-Vectorization-Benchmark` — a reproducible benchmark comparing native Python list operations against NumPy vectorized array operations on one million integers.
-- **Learned:** NumPy array creation, vectorized arithmetic, boolean masking, `time.perf_counter()` benchmarking, and why vectorization beats Python loops for numerical workloads.
+## Concepts to Revisit
 
-### Day 11 — Data Visualization with Matplotlib
-- **Built:** Line plots, bar charts, histograms, and scatter plots to visualize datasets and benchmark results.
-- **Learned:** Matplotlib `pyplot` API, figure/axes objects, styling, labels, legends, saving figures, and visualizing NumPy arrays.
+- Day 10's filtering timings compare a Python result list with a NumPy boolean mask, so the operations are not equivalent.
+- Day 13's plotting module writes to `charts/` without creating that directory and performs work during import.
+- Review the distinction between profiling a program and benchmarking a selected operation.
 
-### Day 12 — Linear Algebra for Machine Learning
-- **Built:** Python/NumPy implementations of vector addition, scalar multiplication, dot products, matrix multiplication, and transpose operations.
-- **Learned:** Vectors, matrices, matrix shapes, dot product, matrix multiplication, identity/inverse matrices (conceptually), and how linear algebra underpins ML algorithms.
+## Next Week's Direction
 
-### Day 13 — Calculus Basics for ML
-- **Built:** Numerical derivative calculations using finite differences and simple gradient computations in Python.
-- **Learned:** Limits, derivatives, slope/rate of change, partial derivatives, gradients, and how gradients are used in optimization (e.g., gradient descent).
-
----
-
-## Day 14 — Rest Day
-
-**No new code is required today.** Suggested activities:
-- Review your notes and code from Days 7–13.
-- Re-run the Day 10 benchmark and experiment with different array sizes.
-- Revisit any OOP or file-handling exercises that felt unclear.
-- Take a break — consistency matters more than intensity.
-
----
-
-## Repository
-
-Part of: [Ai-Ml-Month-01-Python-and-Maths](https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths)
-
-**Author:** Chetanay Batta — chetanaybatta361@gmail.com  
-**GitHub:** https://github.com/chetanaybuilder
+Days 15–20 transition into text similarity, matrix-based regression, SVD/PCA, gradient verification, optimizers, and a PCA-plus-KNN face-classification experiment.

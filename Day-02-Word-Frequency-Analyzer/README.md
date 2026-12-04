@@ -1,79 +1,31 @@
-<p align="center">
-  <img src="../Day-07-rest-day/readme-banner.png" alt="AI/ML Month 1 — Python and Core Mathematics" width="90%">
-</p>
+# Day 02 — Word Frequency Analyzer
 
-<h1 align="center">Word Frequency Analyzer</h1>
-
-<p align="center">
-  A compact text-processing pipeline for normalizing a paragraph and counting its words.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.6%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.6 or later">
-  <img src="https://img.shields.io/badge/Dependencies-Standard%20Library-4F46E5?style=flat-square" alt="Standard library only">
-  <img src="https://img.shields.io/badge/Month%2001-Day%2002-6D5BD0?style=flat-square" alt="Month 01, Day 02">
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#what-i-learned">Learning</a> ·
-  <a href="#setup-and-run">Run</a> ·
-  <a href="#engineering-takeaways">Takeaways</a>
-</p>
-
----
+A command-line text analyzer that normalizes a paragraph and reports how often each word appears.
 
 ## Overview
 
-The analyzer reads a paragraph from standard input, removes ASCII punctuation, converts text to lowercase, and splits it on whitespace. It prints each word's frequency in alphabetical order, then reports total and unique word counts.
+The script accepts one paragraph, removes ASCII punctuation, converts the remaining text to lowercase, and counts whitespace-separated tokens. Its purpose is to practice basic string processing and dictionary-based aggregation.
 
 ## What I Learned
 
-### Learning Progress
+- Normalize text before comparing tokens.
+- Use `str.translate` with `str.maketrans` to remove punctuation.
+- Accumulate counts in a dictionary and sort keys for stable presentation.
 
-**Day 02 — Strings, Normalization, and Dictionaries**
+## What I Built
 
-This project builds on basic Python execution by introducing a small data-processing pipeline: transform a string, tokenize it, aggregate repeated values, and format a report.
+`text_analyzer.py` reads one input string, transforms it, builds a frequency dictionary, and prints the sorted word counts alongside total and unique word counts. Punctuation is removed rather than replaced with spaces, so tokens separated only by punctuation may be joined.
 
-### What I Built
+## Technical Concepts
 
-I implemented [`text_analyzer.py`](text_analyzer.py), a single-script analyzer that:
+- Standard-library `string.punctuation`
+- String methods and translation tables
+- `dict.get` for counter updates
+- Sorting and formatted terminal output
 
-- Reads one paragraph with `input()`.
-- Removes characters listed in `string.punctuation` and lowercases the text.
-- Splits the normalized string into whitespace-delimited tokens.
-- Counts words in a dictionary and prints the counts alphabetically.
+## Technologies Used
 
-The total count is the number of tokens after normalization; the unique count is the number of dictionary keys.
-
-### Engineering Takeaways
-
-1. Normalize data consistently before comparing or aggregating it.
-2. A dictionary provides a direct representation for word-to-count mappings.
-3. Sorting at presentation time gives deterministic, readable output.
-4. Tokenization and punctuation policies affect the meaning of the result.
-
-## Features
-
-| Stage | Implementation |
-|---|---|
-| Input | One paragraph from the terminal |
-| Normalization | Delete ASCII punctuation; lowercase |
-| Tokenization | Whitespace splitting |
-| Aggregation | Dictionary counts |
-| Report | Alphabetical frequencies, total tokens, unique tokens |
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A[Paragraph input] --> B[Delete ASCII punctuation]
-    B --> C[Lowercase]
-    C --> D[Split on whitespace]
-    D --> E[Count in dictionary]
-    E --> F[Sort words]
-    F --> G[Print frequency report]
-```
+- Python standard library: `string`
 
 ## Project Structure
 
@@ -83,53 +35,22 @@ Day-02-Word-Frequency-Analyzer/
 └── README.md
 ```
 
-## Setup and Run
+## How to Run
 
-Requirements: Python 3.6 or later. No virtual environment or package installation is required.
-
-Run from this project directory:
-
-```console
+```bash
 python text_analyzer.py
 ```
 
-On Windows, `py text_analyzer.py` also works if the Python launcher is installed.
+No third-party packages are required.
 
-## Example
+## Results and Output
 
-Input:
+The program prompts for a paragraph and prints an alphabetical frequency report in the terminal. No result file is written.
 
-```text
-Python is useful. Python is readable.
-```
+## Key Takeaways
 
-Output:
+Text normalization choices affect token boundaries and therefore the counts. A simple analyzer should make those rules explicit.
 
-```text
-is: 2
-python: 2
-readable: 1
-useful: 1
-Total words: 6
-Unique words: 4
-```
+## Next Steps
 
-## Error Handling and Limitations
-
-There is no custom input error handling. Punctuation handling uses Python's ASCII `string.punctuation`, not a Unicode-aware tokenizer. Punctuation is deleted rather than replaced with whitespace, so `well-known` becomes `wellknown`. Empty input produces zero tokens and zero unique words.
-
-## Testing
-
-No automated test files are included in this project.
-
-## Future Improvements
-
-- Extract normalization and counting into a function that can be unit tested.
-- Define Unicode punctuation and tokenization behavior explicitly.
-- Support reading text from a file in addition to terminal input.
-
-## Project Information
-
-Part of the **AI/ML Month 1 — Python and Core Mathematics** learning series.
-
-Author: [chetanaybuilder](https://github.com/chetanaybuilder)
+Consider preserving word boundaries when removing punctuation and adding an option to read text from a file.

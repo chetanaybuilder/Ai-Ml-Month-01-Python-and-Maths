@@ -1,136 +1,63 @@
-# Day-12-Matplotlib-Profiling
+# Day 12 — Matplotlib and Basic Profiling
 
-> Professional data visualization and performance profiling with Python's Matplotlib, cProfile, and timeit.
+A script that charts supplied subject scores, profiles a summation, and times repeated executions.
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.7+-green.svg)](https://matplotlib.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+## Overview
 
-## 📖 Overview
+This project combines simple file parsing, a bar chart, Python's `cProfile`/`pstats`, and the `timeit` module.
 
-This project demonstrates student performance visualization using Matplotlib, combined with code profiling using `cProfile` and benchmarking using `timeit`. It reads subject-wise marks from a CSV data file, renders a bar chart, profiles the execution, and outputs performance metrics.
+## What I Learned
 
-## 🚀 Features
+- Read comma-separated records from a text file.
+- Build and save a Matplotlib figure using the axes API.
+- Capture a profiling report and sort statistics by cumulative time.
+- Benchmark a callable over repeated runs with `timeit`.
 
-- **Data Visualization**: Bar chart of student marks by subject with publication-quality output (300 DPI)
-- **Performance Profiling**: CPU profiling with `cProfile` and cumulative statistics output
-- **Benchmarking**: Execution time measurement with `timeit` over 1,000 iterations
-- **Clean Project Structure**: Separation of source code, data, and generated artifacts
-- **Production-Ready**: Includes `.gitignore`, `requirements.txt`, and comprehensive documentation
+## What I Built
 
-## 📦 Installation
+`main.py` reads `data/data.txt` into subject and mark lists, saves a bar chart as `chart.png`, and displays it. It then profiles `sum(marks)`, writes `profile.prof`, times 1,000 calls to the same operation, and prints the total and elapsed time.
 
-### Prerequisites
+## Technical Concepts
 
-- Python 3.10 or higher
-- pip (Python package installer)
+- Text-file parsing and integer conversion
+- Matplotlib figures, axes, labels, and saved images
+- `cProfile.Profile` and `pstats.Stats`
+- Repeated timing with `timeit`
 
-### Setup
+## Technologies Used
 
-```bash
-# Clone the repository
-git clone https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths.git
-cd Ai-Ml-Month-01-Python-and-Maths/Day-12-Matplotlib-Profiling
+- Python standard library: `cProfile`, `pstats`, `timeit`
+- Matplotlib
 
-# Create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # Linux/macOS
-# or: venv\Scripts\activate  # Windows
+## Project Structure
 
-# Install dependencies
-pip install -r req.txt
+```text
+Day-12-Matplotlib-Profiling/
+├── data/data.txt
+├── main.py
+├── req.txt
+└── README.md
 ```
 
-## 🏃‍♂️ Usage
+## How to Run
+
+Run from this directory so `data/data.txt` resolves:
 
 ```bash
-# Run the visualization and profiling script
+python -m pip install -r req.txt
 python main.py
 ```
 
-### What happens when you run it:
+The script opens a Matplotlib window; use a graphical environment to view it.
 
-1. **Reads** subject/marks data from `data/data.txt`
-2. **Generates** a bar chart (`chart.png`) at 300 DPI
-3. **Profiles** the execution using `cProfile` and saves stats to `profile.prof`
-4. **Benchmarks** the `sum(marks)` operation over 1,000 iterations
-5. **Prints** total marks and execution time to the console
+## Results and Output
 
-### Expected Output
+At runtime, the program writes `chart.png` and `profile.prof` in the current directory and prints timing information. Those generated files are not included in the repository.
 
-```
-Total: 495
-Execution time: 0.000123...
-```
+## Key Takeaways
 
-And two generated files:
-- `chart.png` — Student performance bar chart
-- `profile.prof` — cProfile binary stats (viewable with `pstats` or `snakeviz`)
+Profiling and benchmarking answer different questions: the profiler records call statistics, while `timeit` measures repeated execution of a chosen operation. The measured result is environment-dependent.
 
-## 📁 Project Structure
+## Next Steps
 
-```
-Day-12-Matplotlib-Profiling/
-├── main.py              # Entry point: visualization + profiling
-├── req.txt              # Python dependencies
-├── README.md            # Project documentation
-├── .gitignore           # Git ignore rules
-├── data/
-│   └── data.txt         # Subject/marks CSV data
-├── chart.png            # Generated bar chart (gitignored)
-└── profile.prof         # cProfile output (gitignored)
-```
-
-## 🔍 Profiling Details
-
-### cProfile
-The script profiles the summation operation using `cProfile.Profile()` and saves detailed statistics sorted by cumulative time to `profile.prof`.
-
-To view the profiling report:
-
-```bash
-python -m pstats profile.prof
-# or with snakeviz
-pip install snakeviz
-snakeviz profile.prof
-```
-
-### timeit Benchmark
-The `sum(marks)` operation is benchmarked over 1,000 iterations to measure average execution time.
-
-## 📊 Sample Data (`data/data.txt`)
-
-```
-Maths,85
-Physics,78
-Chemistry,92
-English,88
-Biology,81
-Computer Science,95
-Economics,76
-```
-
-## 🛠️ Built With
-
-- [Python 3.10+](https://www.python.org/)
-- [Matplotlib 3.7+](https://matplotlib.org/) — Data visualization
-- [cProfile](https://docs.python.org/3/library/profile.html) — Built-in profiler
-- [timeit](https://docs.python.org/3/library/timeit.html) — Execution timing
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Author
-
-**Chetanay Batta** — chetanaybatta361@gmail.com
-
-[![GitHub](https://img.shields.io/badge/GitHub-chetanaybuilder-blue?logo=github)](https://github.com/chetanaybuilder)
-
-## 🙏 Acknowledgments
-
-Part of the **AI-ML Month 01: Python and Maths** learning series.
-
----
-
-*Crafted with ❤️ by a 20-year veteran software engineer*
+Profile the complete data-processing workflow, compare representative workloads, and ensure the chart display behavior suits headless environments.

@@ -1,85 +1,59 @@
-Day 23 — Loss Function Lab
+# Day 23 — Comparing Loss Functions
 
-A beginner-friendly Machine Learning project implementing Mean Squared Error (MSE) and Binary Cross-Entropy (BCE) from scratch using Python and NumPy.
+A NumPy exercise that calculates mean squared error and binary cross-entropy for two sets of predictions.
 
-Overview
+## Overview
 
-Loss functions measure how far a model’s predictions are from the actual answers.
+The script compares how two common losses score a fixed set of binary labels and probability-like predictions.
 
-In this project, I implemented two important loss functions and compared their behaviour using good and bad predictions.
+## What I Learned
 
-Concepts Learned
+- Calculate mean squared error from residuals.
+- Calculate binary cross-entropy for binary targets.
+- Clip predicted values to avoid evaluating logarithms at zero.
+- Compare losses across different prediction quality examples.
 
-* Maximum Likelihood Estimation (MLE)
-* Gaussian Distribution and MSE
-* Bernoulli Distribution and Cross-Entropy
-* Negative Log-Likelihood
-* Prediction errors and loss minimisation
-* NumPy arrays and mathematical operations
+## What I Built
 
-Loss Functions Implemented
+`main.py` defines three actual labels plus good and bad prediction arrays. It implements MSE and binary cross-entropy, clips probabilities using a small epsilon, prints both loss values for each prediction set, and reports whether the good predictions have a lower loss.
 
-1. Mean Squared Error (MSE)
+## Technical Concepts
 
-MSE calculates the average of squared prediction errors.
+- Residuals, squaring, and arithmetic means
+- Binary cross-entropy and logarithms
+- Probability clipping for numerical stability
+- Vectorized array operations
 
-Formula:
+## Technologies Used
 
-[
-MSE = \frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2
-]
+- Python
+- NumPy
 
-2. Binary Cross-Entropy (BCE)
+## Project Structure
 
-BCE measures how well predicted probabilities match actual binary labels.
-
-Formula:
-
-[
-BCE=-\frac{1}{n}\sum_{i=1}^{n}
-[y_i\ln(p_i)+(1-y_i)\ln(1-p_i)]
-]
-
-Technologies Used
-
-* Python
-* NumPy
-
-Project Structure
-
-Day-23-Loss-Function-Lab/
-│
+```text
+Day-23-Loss-Function/
 ├── main.py
 └── README.md
+```
 
-Example Results
+## How to Run
 
-Loss Function	Good Predictions	Bad Predictions
-MSE	0.0300	0.4900
-Binary Cross-Entropy	0.1446	1.2284
+Install NumPy if needed, then run:
 
-Lower loss indicates better predictions for the corresponding objective.
-
-Key Takeaways
-
-* MSE is commonly used for regression.
-* Binary Cross-Entropy is commonly used for binary classification.
-* MSE is connected to Gaussian likelihood under a fixed-variance assumption.
-* Binary Cross-Entropy is connected to Bernoulli likelihood.
-* Minimising negative log-likelihood helps models learn better predictions.
-
-How to Run
-
-Install NumPy:
-
-pip install numpy
-
-Run the project:
-
+```bash
+python -m pip install numpy
 python main.py
+```
 
-⸻
+## Results and Output
 
-Day 23 of my AI/ML learning journey.
+The program prints the two loss values for each fixed prediction array and boolean comparisons. It does not save output to a file.
 
-Learning the mathematics behind Machine Learning, implementing algorithms independently, and building a stronger foundation in AI.
+## Key Takeaways
+
+Different loss functions measure prediction error differently. Clipping avoids undefined logarithms, but the chosen epsilon and input probability assumptions should be explicit.
+
+## Next Steps
+
+Add tests for boundary probabilities, compare losses over more examples, and validate that inputs have matching shapes and valid target values.

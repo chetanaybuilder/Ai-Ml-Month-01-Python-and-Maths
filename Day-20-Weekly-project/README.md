@@ -1,90 +1,67 @@
-# Day 20 Weekly Project — Eigenfaces: PCA Face Recognizer
+# Day 20 — Eigenfaces: PCA and KNN
 
-A small educational machine-learning experiment that uses **Principal Component
-Analysis (PCA)** and **K-Nearest Neighbors (KNN)** on the public Olivetti Faces
-benchmark dataset.
+A face-classification experiment that evaluates a PCA-plus-K-nearest-neighbors pipeline at several component counts.
 
-## What it does
+## Overview
 
-1. Loads 400 grayscale face images from 40 classes.
-2. Splits the dataset into training and testing sets.
-3. Trains a PCA + KNN pipeline using 10, 20, 30, 50, and 100 PCA components.
-4. Measures test accuracy for each configuration.
-5. Saves a graph showing **accuracy vs. number of PCA components**.
+The weekly project uses scikit-learn's Olivetti Faces dataset to explore dimensionality reduction before classification. It records test accuracy for multiple PCA sizes and saves visual summaries.
 
-## Project structure
+## What I Learned
+
+- Load a built-in scikit-learn image dataset.
+- Split data into stratified training and test sets.
+- Compose preprocessing, PCA, and a KNN classifier in a pipeline.
+- Compare measured accuracy across feature dimensions.
+
+## What I Built
+
+`main.py` loads Olivetti Faces, saves a sample of ten images, then uses a 75/25 stratified split. For each of 10, 20, 30, 50, and 100 PCA components, it fits `StandardScaler`, PCA, and a 3-neighbor classifier, prints test accuracy, and saves an accuracy plot. The script reports the best result from this one split.
+
+The dataset is obtained through `fetch_olivetti_faces`; the first run may require network access, while later runs may use scikit-learn's local cache.
+
+## Technical Concepts
+
+- PCA and dimensionality reduction
+- Standardization and scikit-learn pipelines
+- K-nearest-neighbors classification
+- Stratified train/test split and accuracy
+
+## Technologies Used
+
+- Python
+- NumPy
+- Matplotlib
+- scikit-learn
+
+## Project Structure
 
 ```text
 Day-20-Weekly-project/
 ├── main.py
 ├── requirements.txt
-├── README.md
-└── results/
-    └── (generated images appear here after running)
+├── results/
+│   ├── accuracy_vs_components.png
+│   └── sample_faces.png
+└── README.md
 ```
 
-## Setup
+## How to Run
 
-Python 3.9+ is recommended.
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows**
-```bash
-.venv\Scripts\activate
-```
-
-**macOS / Linux**
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
+From this directory:
 
 ```bash
-pip install -r requirements.txt
-```
-
-## Run
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-The first run downloads the Olivetti Faces dataset through scikit-learn.
-An internet connection is needed for that initial download. Later runs can
-use the local dataset cache.
+## Results and Output
 
-## Results
+The checked-in `results/` folder contains sample-face and accuracy-curve images. Running the program refreshes these artifacts and prints the data dimensions, per-component test accuracy, and the best result observed in that run. No metric is asserted here because it is an experiment result rather than a code-independent constant.
 
-The program prints the test accuracy for each PCA component count and saves:
+## Key Takeaways
 
-- `results/sample_faces.png`
-- `results/accuracy_vs_components.png`
+PCA component count affects the representation supplied to the classifier, and accuracy should be measured on held-out data. The result here comes from one fixed split and one model configuration.
 
-The accuracy values are produced by your run; they are not hard-coded.
-Results can vary with the train/test split and model settings.
+## Next Steps
 
-## Core concepts
-
-- **PCA:** reduces the number of input features while retaining directions
-  with high variance.
-- **Eigenfaces:** principal components learned from face-image data; each
-  component can be visualized as a face-like pattern.
-- **KNN:** predicts a class using the labels of nearby training examples.
-- **Components:** the number of principal directions retained by PCA.
-
-## Important note
-
-This is a learning exercise on a public benchmark dataset. It is not designed
-or validated for real-world identity verification, surveillance, or decisions
-about people. Test accuracy on this small dataset does not establish real-world
-reliability.
-
-## Dataset credit
-
-Olivetti Faces dataset, distributed through `sklearn.datasets.fetch_olivetti_faces`.
+Repeat evaluation across splits, report uncertainty, and compare against a no-PCA baseline using the same evaluation protocol.

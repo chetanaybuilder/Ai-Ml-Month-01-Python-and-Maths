@@ -1,172 +1,69 @@
-# 📊 Day-13 Weekly Project — Sales Data Analysis & Vectorization Benchmark
+# Day 13 — Data Analysis and Vectorization Project
 
-> **Course:** AI-ML Month 01 — Python and Maths  
-> **Folder:** `Day-13-Weekly-Project`  
-> **Author:** chetanaybuilder  
-> **Status:** ✅ Complete & Verified
+A small multi-script study combining Pandas revenue analysis, a Python-versus-NumPy timing exercise, and Matplotlib charts.
 
----
+## Overview
 
-## 📖 Overview
+This weekly project applies the data-handling and numerical-computing topics from the preceding days to a sample sales dataset and a large integer sequence.
 
-This project performs exploratory data analysis (EDA) on a retail sales dataset and benchmarks the performance difference between a **pure Python loop** and **NumPy vectorization**. It demonstrates:
+## What I Learned
 
-* Data cleaning and preprocessing with **pandas**
-* Statistical summarization and grouping
-* Revenue analysis by product
-* Execution-time benchmarking (Python vs NumPy)
-* Visualization with **matplotlib**
+- Inspect DataFrame dimensions, dtypes, missing values, duplicates, and summary statistics.
+- Parse dates, normalize a text column, and aggregate revenue by product.
+- Compare a Python loop with a NumPy vectorized operation.
+- Separate analysis, timing, and visualization code into modules.
 
----
+## What I Built
 
-## 🗂 Project Structure
+`analysis.py` loads `data/dataset.csv` and computes exploratory and product revenue operations. `vectorization.py` measures a Python loop and NumPy multiplication over one million integers and prints a run-specific ratio. `visualization.py` creates product-revenue and timing bar charts. `main.py` prints a compact analysis report and imports the other modules.
+
+The visualization module saves files under `charts/` but does not create that directory. A fresh checkout therefore needs the directory created before running `main.py`. The benchmark is a single run, not a controlled performance study.
+
+## Technical Concepts
+
+- Pandas inspection, datetime conversion, `groupby`, and `agg`
+- NumPy arrays and element-wise operations
+- Timing with `time.perf_counter`
+- Matplotlib bar charts and module-level execution
+
+## Technologies Used
+
+- Python
+- Pandas, NumPy, Matplotlib
+
+## Project Structure
 
 ```text
 Day-13-Weekly-Project/
-│
-├── data/
-│   └── dataset.csv            # Raw retail sales dataset
-│
-├── charts/                    # Generated chart outputs (gitignored)
-│   ├── revenue_by_product.png
-│   └── vectorization_benchmark.png
-│
-├── analysis.py                # EDA: cleaning, grouping, revenue summary
-├── vectorization.py           # Benchmark: Python loop vs NumPy vectorization
-├── visualization.py           # Charts: revenue bar chart + benchmark bar chart
-├── main.py                    # Entry point — runs the full report
-├── requirements.txt           # Python dependencies
-├── .gitignore                 # Git ignore rules
-└── README.md                  # This file
+├── data/dataset.csv
+├── analysis.py
+├── main.py
+├── vectorization.py
+├── visualization.py
+├── requirements.txt
+└── README.md
 ```
 
----
+## How to Run
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-Python 3.11+ is recommended.
-
-### Installation
-
-Clone the repository and navigate into the project folder:
+From this directory:
 
 ```bash
-git clone https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths.git
-cd Ai-Ml-Month-01-Python-and-Maths/Day-13-Weekly-Project
-```
-
-Create and activate a virtual environment (recommended):
-
-```bash
-# Windows
-python -m venv venv
-venv\Scripts\activate
-
-# macOS / Linux
-python3 -m venv venv
-source venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Run the Project
-
-```bash
+python -m pip install -r requirements.txt
+python -c "from pathlib import Path; Path('charts').mkdir(exist_ok=True)"
 python main.py
 ```
 
-You will see the full data analysis report printed to the console, and two charts will be saved to the `charts/` directory:
+The visualization code calls `plt.show()`, so a graphical environment may be required.
 
-| Chart | Description |
-|-------|-------------|
-| `revenue_by_product.png` | Total revenue grouped by product |
-| `vectorization_benchmark.png` | Python loop vs NumPy execution time |
+## Results and Output
 
----
+`main.py` prints a dataset preview, shape, missing-value counts, and product revenue aggregates. The visualization module writes `charts/revenue_by_product.png` and `charts/vectorization_benchmark.png`; these charts are generated at runtime and are not present in the repository.
 
-## 📊 Sample Output
+## Key Takeaways
 
-```text
-========== DATA ANALYSIS REPORT ==========
+Separating analysis code into modules improves organization, but importing a module that performs work at import time also triggers its benchmark and plotting side effects.
 
-Dataset Preview:
-        Date   Product     Category  Units_Sold  Unit_Price  Revenue Region
-0 2026-01-01    Laptop  Electronics           5       50000   250000  North
-1 2026-01-02     Mouse  Accessories          20         500    10000  South
-...
+## Next Steps
 
-Dataset Shape:
-(15, 7)
-
-Missing Values:
-Date          0
-Product       0
-Category      0
-Units_Sold    0
-Unit_Price    0
-Revenue       0
-Region        0
-dtype: int64
-
-Revenue Analysis:
-             sum      mean     max     min
-Product
-Keyboard   52800   13200.0   16800    9600
-Laptop    700000  175000.0  250000  100000
-Monitor   288000   96000.0  120000   72000
-Mouse      39000    9750.0   12500    7500
-
-========== REPORT COMPLETED ==========
-```
-
-Benchmark output (from `vectorization.py`):
-
-```text
-python loop time: 0.67s
-numpy vectorization time: 0.01s
-speedup: 66.46x
-```
-
----
-
-## 🧠 Key Learnings
-
-* **pandas** — Reading CSVs, checking dimensions/dtypes/missing values/duplicates, string cleaning (`.str.strip()`), datetime conversion, `.groupby()` and `.agg()` for aggregations.
-* **NumPy vectorization** — Vectorized operations are orders of magnitude faster than equivalent Python `for` loops (≈66× speedup in this benchmark).
-* **matplotlib** — Creating bar charts, labeling axes, rotating tick labels, saving figures to disk.
-* **Project hygiene** — `requirements.txt` for reproducibility, `.gitignore` to exclude caches/env/outputs, modular script design.
-
----
-
-## 🛠 Tech Stack
-
-| Tool | Purpose |
-|------|---------|
-| [Python 3](https://www.python.org/) | Core language |
-| [pandas](https://pandas.pydata.org/) | Data manipulation & analysis |
-| [NumPy](https://numpy.org/) | Numerical computing & vectorization |
-| [matplotlib](https://matplotlib.org/) | Data visualization |
-
----
-
-## 📜 License
-
-This project is part of the **AI-ML Month 01 — Python and Maths** course repository.
-
----
-
-## 🤝 Contributing
-
-This is a course project. Feel free to open issues or submit pull requests in the main repository to suggest improvements.
-
----
-
-<p align="center">
-  Built with ❤️ for the AI-ML Month 01 Python & Maths journey.
-</p>
+Move executable work behind functions or a `main` guard, create output paths in the code, and make benchmark inputs and repeated runs consistent.

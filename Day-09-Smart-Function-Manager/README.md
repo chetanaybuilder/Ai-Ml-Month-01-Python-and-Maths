@@ -1,80 +1,63 @@
-# Day-09-Smart-Function-Manager
+# Day 09 — Smart Function Manager
 
-A lightweight Python utility that demonstrates a reusable **monitoring decorator**.  
-The `monitor` decorator logs every invocation of a decorated function — including
-call count, positional/keyword arguments, and the return value — while keeping the
-original function's behavior and metadata intact.
+A reusable decorator that reports each wrapped function's call count, arguments, and return value.
+
+## Overview
+
+This project explores decorators as a way to add behavior around functions without changing their call sites.
+
+## What I Learned
+
+- Wrap a callable with another callable.
+- Preserve wrapped-function metadata with `functools.wraps`.
+- Use a closure and `nonlocal` state to count calls per decorated function.
+- Forward positional and keyword arguments.
+
+## What I Built
+
+`decorators/manager.py` implements `monitor`. Its wrapper prints the function name, per-function invocation number, arguments, and returned value, then returns that value to the caller. `main.py` demonstrates the decorator on addition, multiplication, and greeting functions.
+
+## Technical Concepts
+
+- Decorators, closures, and `nonlocal`
+- `*args` and `**kwargs`
+- Callable annotations with `typing`
+- Function metadata preservation
+
+## Technologies Used
+
+- Python standard library: `functools`, `typing`
+
+The checked-in `requirements.txt` lists NumPy, but the current script does not import or use it.
 
 ## Project Structure
 
-```
+```text
 Day-09-Smart-Function-Manager/
-├── main.py                # Entry point demonstrating the decorator
 ├── decorators/
-│   ├── __init__.py        # Package marker (optional)
-│   └── manager.py         # Reusable `monitor` decorator
-├── requirements.txt       # Python dependencies
-└── README.md              # This file
+│   ├── __init__.py
+│   └── manager.py
+├── main.py
+├── requirements.txt
+└── README.md
 ```
 
-## Features
-
-*   **Per-function call counting** — each decorated function tracks its own call
-    number independently.
-*   **Argument logging** — positional and keyword arguments are printed on every
-    call.
-*   **Result logging** — the return value is displayed after execution.
-*   **Transparent wrapper** — the decorated function returns its original result
-    and preserves `__name__`, `__doc__`, etc. via `functools.wraps`.
-
-## Installation
-
-Clone the repository and navigate into the project folder:
-
-```bash
-git clone https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths.git
-cd Ai-Ml-Month-01-Python-and-Maths/Day-09-Smart-Function-Manager
-```
-
-Install dependencies (none required beyond the Python standard library):
-
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-```python
-from decorators.manager import monitor
-
-@monitor
-def add(a: int, b: int) -> int:
-    return a + b
-
-add(10, 20)
-# Output:
-# -------------------------------
-# Function: add
-# Call number: 1
-# Positional arguments: (10, 20)
-# Keyword arguments: {}
-# Result: 30
-# ----------------------------------
-```
-
-## Running the Demo
+## How to Run
 
 ```bash
 python main.py
 ```
 
-## Requirements
+No third-party installation is needed for the code as written.
 
-*   Python 3.8+
+## Results and Output
 
-No external packages are required; the project uses only the standard library
-(`functools`, `typing`).
+The program prints monitoring details for four decorated function calls in the terminal. It does not write a log file.
 
-## License
+## Key Takeaways
 
-MIT
+A decorator can add cross-cutting behavior while preserving the original function's result. Printing arguments may expose sensitive values in a real application, so production monitoring needs deliberate data handling.
+
+## Next Steps
+
+Add tests that verify return values, keyword forwarding, metadata, and independent call counts; consider replacing direct printing with a configurable logging interface.

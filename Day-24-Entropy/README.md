@@ -1,107 +1,61 @@
-English Character Distribution Analyzer
+# Day 24 — Character Entropy and KL Divergence
 
-A small Python and NumPy project that analyzes character frequencies in two English text samples and compares their probability distributions using Information Theory.
+A NumPy script that compares letter-frequency distributions from two user-provided text strings.
 
-Overview
+## Overview
 
-This project explores how characters are distributed across two English text samples.
+The project converts English-letter counts into probability distributions, calculates Shannon entropy for each, and estimates the Kullback–Leibler divergence from the first distribution to the second.
 
-It calculates:
+## What I Learned
 
-* Character frequency
-* Character probability distributions
-* Shannon Entropy
-* KL (Kullback–Leibler) Divergence
+- Convert categorical counts into empirical probabilities.
+- Calculate entropy using base-2 logarithms.
+- Align two distributions with a shared vocabulary.
+- Apply additive smoothing before a KL-divergence calculation.
 
-The goal is to understand how Information Theory can be implemented using Python and NumPy.
+## What I Built
 
-Features
+`main.py` reads two inputs, lowercases them, and keeps only characters `a` through `z`. It builds a shared sorted character vocabulary, creates aligned NumPy count arrays, and computes each entropy while excluding zero-probability terms. For KL divergence it adds `alpha=0.01` to each count before normalization, then computes `KL(P || Q)`.
 
-* Accepts two English text samples from the user.
-* Converts text to lowercase.
-* Filters out spaces, numbers, and punctuation.
-* Counts character occurrences using Python dictionaries.
-* Creates a shared character vocabulary.
-* Converts frequencies into probability distributions.
-* Calculates entropy for both texts.
-* Calculates KL divergence using additive smoothing.
-* Displays results in the terminal.
+Inputs containing no English letters raise `ValueError`. The script is character-based; it does not analyze words or natural-language semantics.
 
-Mathematical Concepts
+## Technical Concepts
 
-1. Shannon Entropy
+- Empirical probability distributions
+- Shannon entropy in bits
+- Kullback–Leibler divergence and directionality
+- Additive smoothing and NumPy reductions
 
-Measures the uncertainty in a probability distribution.
+## Technologies Used
 
-[
-H(P)=-\sum_i P(x_i)\log_2 P(x_i)
-]
+- Python
+- NumPy
 
-2. KL Divergence
+## Project Structure
 
-Measures the difference between two probability distributions.
+```text
+Day-24-Entropy/
+├── main.py
+└── README.md
+```
 
-[
-D_{KL}(P|Q)=\sum_i P(x_i)\log_2\frac{P(x_i)}{Q(x_i)}
-]
+## How to Run
 
-A KL divergence of zero means the two distributions are identical.
-
-Technologies Used
-
-* Python
-* NumPy
-* Information Theory
-
-Installation
-
-Install NumPy:
-
-pip install numpy
-
-Clone the repository:
-
-git clone YOUR_REPOSITORY_URL
-
-Navigate into the project directory:
-
-cd English-Character-Analyzer
-
-Run the program:
-
+```bash
+python -m pip install numpy
 python main.py
+```
 
-How It Works
+Enter two strings when prompted.
 
-1. Takes two English text samples.
-2. Normalizes both samples.
-3. Counts the frequency of each character.
-4. Creates a shared vocabulary.
-5. Converts character counts into probabilities.
-6. Calculates entropy.
-7. Applies additive smoothing for KL divergence.
-8. Calculates and displays KL divergence.
+## Results and Output
 
-Learning Outcomes
+The script prints the shared character set, both entropy values, and the smoothed KL divergence in bits. Results depend on the supplied inputs; no result file is generated.
 
-Through this project, I practiced:
+## Key Takeaways
 
-* Python dictionaries and loops.
-* Sets and set operations.
-* List comprehensions.
-* NumPy arrays and vectorized operations.
-* Probability distributions.
-* Shannon Entropy.
-* KL Divergence.
-* Handling zero probabilities through additive smoothing.
+Entropy summarizes uncertainty within one distribution, while KL divergence compares two distributions and is asymmetric. The shared vocabulary and smoothing rule affect the comparison.
 
-Future Improvements
+## Next Steps
 
-* Compare more than two text samples.
-* Analyze word-frequency distributions.
-* Visualize character distributions.
-* Experiment with different smoothing values.
-
-Author
-
-Built as part of my AI/ML learning journey to understand the mathematical foundations of Machine Learning through practical Python projects.
+Add tests for identical inputs, disjoint alphabets, and empty normalized input, and document the interpretation of divergence values.

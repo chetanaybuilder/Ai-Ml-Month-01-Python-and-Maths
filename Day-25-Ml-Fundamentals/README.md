@@ -1,94 +1,67 @@
-Day 25 — Bias–Variance Tradeoff Simulation
+# Day 25 — Polynomial Regression and the Bias–Variance Tradeoff
 
-📌 Project Overview
+A reproducible synthetic-data experiment comparing polynomial regression models of degrees 1, 3, and 15.
 
-This project demonstrates the Bias–Variance Tradeoff using Polynomial Regression and Scikit-learn.
+## Overview
 
-The goal is to understand how model complexity affects learning, prediction accuracy, underfitting and overfitting.
+The project explores how model complexity affects predictions on held-out data. It generates noisy samples from a quadratic relationship, trains three models, evaluates test-set mean squared error, and plots their fitted curves.
 
-I generated a synthetic dataset with a quadratic relationship and trained three polynomial regression models with different degrees: 1, 3 and 15.
+## What I Learned
 
-🎯 Learning Objectives
+- Generate a synthetic dataset with NumPy and fixed random seeds.
+- Split data into training and test sets.
+- Compose polynomial feature expansion and linear regression in a scikit-learn pipeline.
+- Compare model predictions using mean squared error.
 
-* Understand synthetic dataset generation.
-* Learn training and testing data splitting.
-* Understand Polynomial Regression.
-* Train multiple ML models.
-* Make predictions using unseen data.
-* Evaluate models using Mean Squared Error (MSE).
-* Visualize underfitting and overfitting.
-* Understand the Bias–Variance Tradeoff.
+## What I Built
 
-🧠 Dataset
+`main.py` creates 100 input values from -3 to 3 and sets the target to `x² + 3x + 5 + noise`, where the noise is sampled from a normal distribution with standard deviation 3. It uses an 80/20 split and fits degree-1, degree-3, and degree-15 polynomial pipelines. It evaluates each on the test set and saves a plot and MSE text file under `result/`.
 
-Generated a synthetic dataset using:
+## Technical Concepts
 
-[
-y = 2x^2 + 3x + 5 + noise
-]
+- Polynomial feature expansion and linear regression
+- Train/test split and held-out predictions
+- Mean squared error
+- Underfitting, overfitting, bias, and variance as model-selection concepts
 
-Dataset configuration:
+## Technologies Used
 
-* 100 samples
-* X range: -3 to 3
-* Random noise: Mean = 0, Standard Deviation = 3
-* Training data: 80%
-* Testing data: 20%
+- Python
+- NumPy
+- Matplotlib
+- scikit-learn
 
-⚙️ Models
+## Project Structure
 
-Three polynomial regression models were created:
+```text
+Day-25-Ml-Fundamentals/
+├── main.py
+├── Requirement.txt
+├── result/
+│   ├── bias_variance_tradeoff.png
+│   └── mse_scores.txt
+└── README.md
+```
 
-Model	Polynomial Degree	Expected Behaviour
-Model 1	1	Underfitting
-Model 2	3	Balanced fit
-Model 3	15	Potential overfitting
+## How to Run
 
-🔬 Project Workflow
+From this directory:
 
-1. Imported NumPy, Matplotlib and Scikit-learn.
-2. Generated synthetic quadratic data.
-3. Split the dataset into training and testing sets.
-4. Created three polynomial regression models.
-5. Trained the models using .fit().
-6. Generated predictions using .predict().
-7. Evaluated predictions using Mean Squared Error.
-8. Visualized all three models using Matplotlib.
-9. Compared training and testing errors.
+```bash
+python -m pip install -r Requirement.txt
+python main.py
+```
 
-📊 Key Concepts Learned
+The script creates the `result/` directory if it is missing. Matplotlib also calls `plt.show()`, which may open a window depending on the environment.
 
-1. Bias
+## Results and Output
 
-Error caused by a model being too simple to capture the underlying pattern.
+The checked-in `result/mse_scores.txt` reports test MSE values of **12.99** for degree 1, **5.42** for degree 3, and **13.39** for degree 15. The script also saves `bias_variance_tradeoff.png`. These are outputs from the checked-in run; different dependency versions may cause small numerical differences.
 
-2. Variance
+## Key Takeaways
 
-How sensitive a model is to changes in its training data.
+The degree-3 model has the lowest recorded test MSE among the three models in this run. Increasing model complexity does not guarantee better generalization.
 
-3. Underfitting
+## Next Steps
 
-When a model fails to learn the underlying relationship.
-
-4. Overfitting
-
-When a model learns the training data too closely, including random noise, and may perform poorly on unseen data.
-
-5. Mean Squared Error (MSE)
-
-Measures the average squared difference between actual and predicted values.
-
-🛠️ Technologies Used
-
-* Python
-* NumPy
-* Matplotlib
-* Scikit-learn
-
-💡 Key Takeaway
-
-A more complex model is not always a better model.
-
-The objective of Machine Learning is not simply to fit the training data perfectly, but to learn patterns that generalize well to unseen data.
-
-Day 25 completed — Bias–Variance Tradeoff Simulation.
+Repeat the experiment across multiple random splits, compare training and test errors, and report variability rather than relying on one holdout split.

@@ -1,165 +1,59 @@
-# Day-18-Calculus
+# Day 18 — Analytical and Numerical Gradients
 
-> Gradient Verification: Analytical vs Numerical Gradients Using NumPy
+A NumPy gradient-checking exercise comparing a hand-derived gradient with a central finite-difference approximation.
 
----
+## Overview
 
-## 📖 Overview
+The project uses a two-variable quadratic function to show how partial derivatives form a gradient and how numerical approximations can help check a derivation.
 
-**Day-18-Calculus** is a hands-on implementation of **gradient checking**, a fundamental technique in calculus and machine learning used to verify the correctness of analytically derived gradients by comparing them against numerically approximated gradients.
+## What I Learned
 
-The project defines a multivariable loss function, computes its **analytical gradient** using calculus, approximates the **numerical gradient** via the central difference method, and validates that both gradients match within a specified tolerance.
+- Differentiate a multivariable function with respect to each coordinate.
+- Approximate derivatives with the central-difference formula.
+- Compare arrays using a numerical tolerance rather than exact equality.
 
----
+## What I Built
 
-## 🧮 Mathematical Background
+`main.py` defines a scalar loss function, computes its analytical gradient, and estimates each gradient component by perturbing one input coordinate by `h=1e-5`. At the fixed point `[2.0, 3.0]`, it prints the loss, both gradients, and their absolute differences, then reports whether `np.allclose` passes.
 
-### Loss Function
+## Technical Concepts
 
-The objective function being optimized is:
+- Partial derivatives and gradient vectors
+- Central finite differences
+- Floating-point error and tolerance-based comparison
+- NumPy arrays and coordinate-wise perturbations
 
-$$f(x, y) = x^2 + 3y^2 + 2xy$$
+## Technologies Used
 
-### Analytical Gradient
+- Python
+- NumPy
 
-By applying partial differentiation:
+## Project Structure
 
-$$\frac{\partial f}{\partial x} = 2x + 2y$$
-$$\frac{\partial f}{\partial y} = 6y + 2x$$
-
-Thus, the analytical gradient is:
-
-$$\nabla f(x, y) = \begin{bmatrix} 2x + 2y \\ 6y + 2x \end{bmatrix}$$
-
-### Numerical Gradient (Central Difference)
-
-The numerical gradient is approximated using the central difference formula:
-
-$$\frac{\partial f}{\partial x_i} \approx \frac{f(x + h\mathbf{e}_i) - f(x - h\mathbf{e}_i)}{2h}$$
-
-where $h = 10^{-5}$ and $\mathbf{e}_i$ is the unit vector in the $i$-th dimension.
-
-### Gradient Check
-
-The implementation verifies correctness using `np.allclose` with:
-- Relative tolerance (`rtol`): `1e-4`
-- Absolute tolerance (`atol`): `1e-6`
-
----
-
-## ✨ Features
-
-- ✅ Multivariable loss function definition
-- ✅ Analytical gradient computation (symbolic derivatives)
-- ✅ Numerical gradient approximation (central difference method)
-- ✅ Gradient verification using `np.allclose`
-- ✅ Clear console output showing loss, both gradients, and their difference
-- ✅ Pass/fail status for gradient matching
-
----
-
-## 📁 Project Structure
-
-```
+```text
 Day-18-Calculus/
-├── main.py          # Core implementation: loss function, gradients, and verification
-├── README.md        # Project documentation (this file)
-└── requirements.txt # Python dependency declarations
+├── main.py
+├── requirements.txt
+└── README.md
 ```
 
----
+## How to Run
 
-## 🚀 Installation
-
-### Prerequisites
-
-- Python 3.8 or higher
-- `pip` (Python package installer)
-
-### Setup
-
-1. **Clone the repository** (or navigate to the project folder):
-
-   ```bash
-   cd Day-18-Calculus
-   ```
-
-2. **Create a virtual environment** (recommended):
-
-   ```bash
-   python -m venv venv
-   ```
-
-3. **Activate the virtual environment**:
-
-   - Windows:
-     ```bash
-     venv\Scripts\activate
-     ```
-   - macOS / Linux:
-     ```bash
-     source venv/bin/activate
-     ```
-
-4. **Install dependencies**:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
----
-
-## 💻 Usage
-
-Run the gradient verification script:
+From this directory:
 
 ```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-### Expected Output
+## Results and Output
 
-```text
-Loss: 43.0
-Analytical Gradient: [10. 22.]
-Numerical Gradient: [10. 22.]
-Difference: [3.31965566e-10 1.22330590e-10]
-PASS: Gradients match!
-```
+The script prints the analytical and estimated gradients, their difference, and a PASS/FAIL comparison. It does not write an artifact.
 
-*Values may vary slightly due to floating-point precision.*
+## Key Takeaways
 
----
+Finite differences provide a practical check on gradient code, but the estimate depends on the step size and floating-point precision.
 
-## 🛠️ Technologies
+## Next Steps
 
-| Technology | Purpose |
-|------------|---------|
-| **Python 3.8+** | Programming language |
-| **NumPy** | Numerical computing and array operations |
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**. See the `LICENSE` file for details (if applicable).
-
----
-
-## 👤 Author
-
-**Day-18-Calculus** — Calculus & Gradient Verification Exercise
-
----
-
-## 🔗 References
-
-- [NumPy Documentation](https://numpy.org/doc/)
-- [Wikipedia: Gradient](https://en.wikipedia.org/wiki/Gradient)
-- [Wikipedia: Finite Difference](https://en.wikipedia.org/wiki/Finite_difference)
-
----
-
-<p align="center">
-  <b>Built with ❤️ for learning calculus and gradient verification.</b>
-</p>
+Test several input points and step sizes, and add automated assertions so the gradient check can be run as a test.

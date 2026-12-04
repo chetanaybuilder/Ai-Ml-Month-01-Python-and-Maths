@@ -1,111 +1,65 @@
-# Day-17: SVD vs PCA — Image Compression & Dimensionality Reduction
+# Day 17 — SVD and PCA
 
-A hands-on exploration of **Singular Value Decomposition (SVD)** and **Principal Component Analysis (PCA)** applied to the scikit-learn digits dataset. This project compresses an 8×8 handwritten-digit image with SVD and reduces the full 64-dimensional digit dataset to 10 principal components with PCA, visualizing the reconstruction quality and variance retention.
+A visual comparison of low-rank reconstruction of a handwritten digit and PCA-based feature reduction on the digits dataset.
 
-## 📂 Project Structure
+## Overview
 
-```
+The script explores two related linear-algebra techniques: singular value decomposition applied directly to one 8×8 image, and PCA applied to the full flattened digits dataset.
+
+## What I Learned
+
+- Decompose a matrix with singular value decomposition.
+- Reconstruct an image from a selected set of singular components.
+- Fit PCA, transform features, and map reduced features back to the original space.
+- Read explained-variance ratios as a summary of retained variation.
+
+## What I Built
+
+`main.py` loads scikit-learn's digits data. It reconstructs the first image using the top three singular components, then reduces the dataset from 64 features to 10 PCA components and reconstructs the first sample. The script saves a three-panel comparison figure and prints feature counts and PCA variance retained.
+
+## Technical Concepts
+
+- Matrix factorization: SVD
+- Low-rank approximation and image reconstruction
+- Principal component analysis
+- Explained variance and inverse transformation
+
+## Technologies Used
+
+- Python
+- NumPy
+- Matplotlib
+- scikit-learn
+
+## Project Structure
+
+```text
 Day-17-Sdv-Pca/
-├── main.py              # SVD image compression + PCA dimensionality reduction script
-├── requirements.txt     # Python dependencies
-├── .gitignore           # Git ignore rules
-├── README.md            # This file
-└── svd_pca_comparison.png   # Generated comparison figure (Original | SVD | PCA)
+├── main.py
+├── requirements.txt
+├── svd_pca_comparison.png
+└── README.md
 ```
 
-## 🎯 Objectives
+## How to Run
 
-- Apply **SVD** to a single 8×8 grayscale digit image and reconstruct it using the top 3 singular components.
-- Apply **PCA** to the full digits dataset (64 features → 10 components) and reconstruct the first digit.
-- Compare **Original**, **SVD-compressed**, and **PCA-reconstructed** images side by side.
-- Report dimensionality reduction and the percentage of variance retained by PCA.
-
-## 📦 Requirements
-
-| Package | Version |
-|---------|---------|
-| Python  | 3.14+   |
-| numpy   | 2.5.0   |
-| matplotlib | 3.11.0 |
-| scikit-learn | 1.9.1 |
-
-Install dependencies:
+From this directory:
 
 ```bash
-pip install -r requirements.txt
-```
-
-## 🚀 Usage
-
-Run the script:
-
-```bash
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-Expected output:
+The script saves the figure in the current working directory and does not require downloading the digits dataset.
 
-```
-Figure saved to: svd_pca_comparison.png
-Original features: 64
-PCA features: 10
-PCA variance retained: 73.82 %
-```
+## Results and Output
 
-The script generates `svd_pca_comparison.png`, a side-by-side visualization of:
+The checked-in `svd_pca_comparison.png` shows the original image, the rank-three SVD reconstruction, and the PCA reconstruction. At runtime, `main.py` overwrites this figure and prints the number of input/output features and variance retained.
 
-| Panel | Description |
-|-------|-------------|
-| Original | The raw 8×8 digit image from `sklearn.datasets.load_digits` |
-| SVD | Reconstruction using the top 3 singular components (`U[:, :3] @ diag(S[:3]) @ VT[:3, :]`) |
-| PCA | Reconstruction after projecting onto 10 principal components and inverting the transform |
+## Key Takeaways
 
-## 🔬 How It Works
+SVD and PCA both support lower-dimensional representations, but the script applies them in different ways: SVD directly to one image matrix, PCA to flattened dataset samples.
 
-### SVD (Single Image)
-1. Load the first digit image (`8×8` pixels).
-2. Compute the full SVD: `U, S, VT = np.linalg.svd(image)`.
-3. Truncate to the top 3 components and reconstruct:
-   $$ \text{compressed} = U_{[:,:3]} \, \Sigma_{[:3]} \, VT_{[:3,:]} $$
+## Next Steps
 
-### PCA (Full Dataset)
-1. Flatten all digit images into a feature matrix `X` of shape `(n_samples, 64)`.
-2. Fit `sklearn.decomposition.PCA(n_components=10)`.
-3. Project to 10 principal components and reconstruct via `inverse_transform`.
-4. Reshape the first reconstructed sample back to `8×8` for visualization.
-
-## 📊 Results
-
-- **Original dimensionality:** 64 features per image
-- **PCA reduced dimensionality:** 10 features (~84% reduction)
-- **Variance retained by 10 components:** ~73.82%
-
-## 🛠 Customization
-
-Edit `main.py` to experiment:
-
-```python
-# SVD: change number of components
-compressed = U[:, :k] @ np.diag(S[:k]) @ VT[:k, :]
-
-# PCA: change number of components
-pca = PCA(n_components=k)
-```
-
-## 🧪 Testing
-
-Verify the environment and run:
-
-```bash
-python -c "import numpy, matplotlib, sklearn; print('deps OK')"
-python main.py
-```
-
-A successful run prints the feature/variance stats and writes `svd_pca_comparison.png` to the project folder.
-
-## 📜 License
-
-This project is for educational purposes (Day-17 AI/ML practice).
-
----
-*Built with Python, NumPy, Matplotlib, and scikit-learn.*
+Compare reconstruction error across component counts and record a quantitative measure alongside the visualization.

@@ -1,87 +1,40 @@
-<p align="center">
-  <img src="../Day-07-rest-day/readme-banner.png" alt="AI/ML Month 1 — Python and Core Mathematics" width="90%">
-</p>
+# Day 06 — Study Tracker
 
-<h1 align="center">Study Tracker</h1>
-
-<p align="center">
-  A terminal application for recording study sessions and summarizing study time by subject.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10 or later">
-  <img src="https://img.shields.io/badge/Storage-JSON-4F46E5?style=flat-square" alt="JSON file storage">
-  <img src="https://img.shields.io/badge/Month%2001-Week%2001%20Project-6D5BD0?style=flat-square" alt="Month 01, Week 01 project">
-</p>
-
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#what-i-learned">Learning</a> ·
-  <a href="#setup-and-run">Run</a> ·
-  <a href="#engineering-takeaways">Takeaways</a>
-</p>
-
----
+A menu-driven terminal application for recording study sessions in JSON and summarizing study time.
 
 ## Overview
 
-The Study Tracker provides a menu to add study sessions, list saved records, and view summary statistics. It stores records in `data/session.json`; its modules separate the terminal interface, operations, statistics, and file storage.
+The weekly project combines the month's early Python topics in a small modular application. Users can add sessions, view saved records, and inspect total time and minutes grouped by subject.
 
 ## What I Learned
 
-### Learning Progress
+- Split an application into CLI, operations, storage, and statistics modules.
+- Persist structured records with JSON and `pathlib`.
+- Test file-backed behavior using temporary files and patched paths.
+- Aggregate records by subject and calculate totals.
 
-**Week 01 Project — Applying Month 01 Python Fundamentals**
+## What I Built
 
-This project combines the month's foundations in a small multi-module application: functions, input handling, dictionaries, JSON serialization, file paths, and tests around file-backed behavior.
+`main.py` provides the menu and input validation. The `trackers` package handles session operations, JSON storage, and summary calculations. Data is stored in `data/session.json`; its path is derived from the package location. The existing tests exercise adding, viewing, and summarizing records using temporary files.
 
-### What I Built
+The storage helper currently returns an empty list when the file is absent, invalid JSON, or an `OSError`; malformed stored data can therefore appear as an empty tracker rather than surfacing an error.
 
-I implemented a menu-driven tracker that:
+## Technical Concepts
 
-- Accepts subject, chapter, date text, and integer duration for a session.
-- Adds and lists session dictionaries stored in JSON.
-- Calculates session count, total minutes, and totals by subject.
-- Uses temporary files and patched paths in tests to avoid changing the real data file.
+- Modular Python package design
+- JSON persistence and `pathlib.Path`
+- Input conversion and validation
+- Dictionaries, list aggregation, `unittest`, and mocking
 
-`main.py` presents the menu; `trackers/operation.py` manages records; `trackers/statistics.py` aggregates values; and `trackers/storage.py` handles JSON persistence.
+## Technologies Used
 
-### Engineering Takeaways
-
-1. Small modules with focused responsibilities make behavior easier to understand and test.
-2. Use temporary files when testing persistence to isolate tests from user data.
-3. Resolve application data paths consistently so execution location does not change storage location.
-4. Treat data validation and storage failures as explicit product decisions, not incidental details.
-
-## Features
-
-| Area | Behavior |
-|---|---|
-| Add session | Stores subject, chapter, date string, and integer duration |
-| View sessions | Displays saved records |
-| Statistics | Reports number of sessions, total minutes, and minutes by subject |
-| Persistence | JSON file at `data/session.json` |
-| Tests | Add, retrieve, and statistics behavior |
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[main.py: terminal menu] --> B[trackers/operation.py]
-    A --> C[trackers/statistics.py]
-    B --> D[trackers/storage.py]
-    C --> D
-    D <--> E[data/session.json]
-    F[tests/test_operation.py] --> B
-    F --> C
-```
+- Python standard library only (`json`, `pathlib`, `unittest`, and related modules)
 
 ## Project Structure
 
 ```text
 Day-06-weekly-project/
-├── data/
-│   └── session.json
+├── data/session.json
 ├── tests/
 │   ├── __init__.py
 │   └── test_operation.py
@@ -90,65 +43,33 @@ Day-06-weekly-project/
 │   ├── operation.py
 │   ├── statistics.py
 │   └── storage.py
-├── .gitignore
 ├── main.py
-├── README.md
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
-## Setup and Run
+## How to Run
 
-Requires Python 3.10 or later, as specified by this project. Create and activate a virtual environment, then install the dependency listed in `requirements.txt`:
+From this directory:
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-On macOS or Linux, activate with:
-
-```sh
-source .venv/bin/activate
-```
-
-Run from this project directory:
-
-```console
+```bash
 python main.py
 ```
 
-Select `1` to add a session, `2` to list sessions, `3` for statistics, or `4` to exit.
+The project uses only the standard library, so no package installation is needed. Run its tests with:
 
-## Data and Implementation Notes
-
-The storage module resolves the JSON file relative to the project root. Each saved record contains `subject`, `date`, `duration`, and `chapter`. Statistics convert the stored duration to an integer and sum durations by subject.
-
-The date prompt asks for `YYYY-MM-DD`, but the application stores the provided string without validating the format. Duration input must parse as an integer, but zero and negative values are currently accepted.
-
-## Error Handling and Limitations
-
-The storage loader returns an empty list if the file is absent, empty, malformed, unreadable, or contains a JSON value other than a list. Consequently, a data problem can appear as an empty tracker. Save errors are not caught by the storage layer.
-
-## Testing
-
-Run the existing standard-library tests from this project directory:
-
-```console
-python -m unittest discover -s tests -v
+```bash
+python -m unittest discover -s tests
 ```
 
-The tests cover adding, reading, and summarizing records using temporary files and patched storage paths. `requirements.txt` lists pytest, but the checked-in tests use `unittest`.
+## Results and Output
 
-## Future Improvements
+The application reads and writes `data/session.json`. The checked-in file contains example sessions; running the add-session workflow changes that data file.
 
-- Validate dates and require positive study durations.
-- Surface invalid or unreadable JSON instead of treating it as an empty session list.
-- Add tests for invalid input, storage failures, and edge cases.
-- Add export or backup support for saved sessions.
+## Key Takeaways
 
-## Project Information
+Separating persistence from the command-line interface makes the tracker easier to exercise in tests. File error behavior is part of the application contract and should be considered explicitly.
 
-Part of the **AI/ML Month 1 — Python and Core Mathematics** learning series.
+## Next Steps
 
-Author: [chetanaybuilder](https://github.com/chetanaybuilder)
+Validate dates and non-negative durations, improve malformed-file reporting, and add tests for empty or invalid JSON.
