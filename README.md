@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="assets/hero-banner.gif" alt="Looping AI and machine-learning banner with rotating wireframe geometry, cyan and violet particles, and the Month 01 Python and mathematics title">
+</p>
+
+<p align="center">
+  <sub>Original pre-rendered 3D-style loop · <a href="assets/hero-banner.png">Static poster fallback</a></sub>
+</p>
+
 <h1 align="center">AI / ML ENGINEERING</h1>
 
 <p align="center">
@@ -14,7 +22,7 @@
 
 ## 00 / The Research Path
 
-The first month moves from programming fundamentals through scientific computing and mathematical ideas to small, verifiable machine-learning experiments. The diagram is a static GitHub-rendered Mermaid visual, not an interactive or 3D application.
+The first month moves from programming fundamentals through scientific computing and mathematical ideas to small, verifiable machine-learning experiments. The banner is an original rendered GIF; the repository diagrams below remain static Mermaid visuals. The banner's wireframe geometry and particles animate without relying on JavaScript, custom CSS, or WebGL.
 
 ```mermaid
 flowchart LR
@@ -40,7 +48,7 @@ flowchart LR
 
 ### About video playback
 
-GitHub README rendering does not provide a reliable portable player for externally hosted video. GitHub supports video uploads in issue, pull-request, and discussion contexts, but that is different from embedding a playable video in a repository README. This page therefore uses a Mermaid visual and checked-in project images; it does not pretend to contain a video player or link unrelated stock footage. See [GitHub's file-attachment guidance](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
+GitHub README rendering does not provide a reliable portable player for externally hosted video. GitHub supports video uploads in issue, pull-request, and discussion contexts, but that is different from embedding a playable video in a repository README. This page uses a checked-in animated GIF, its static PNG fallback, Mermaid diagrams, and verified project images; it does not pretend the GIF is a video player or link unrelated stock footage. See [GitHub's file-attachment guidance](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
 
 ## 01 / The Month at a Glance
 
@@ -290,6 +298,7 @@ Ai-Ml-Month-01-Python-and-Maths/
 ├── Day-01-.../ through Day-25-.../   # Learning projects and three rest days
 ├── Day-26-Repository-Review-and-Cleanup/
 ├── Day-27-Month-01-Final-Review/
+├── assets/                           # Root README hero banner and static fallback
 └── README.md                         # This portfolio overview
 ```
 
