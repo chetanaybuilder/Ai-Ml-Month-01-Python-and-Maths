@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/hero-banner.gif" alt="Looping AI and machine-learning banner with rotating wireframe geometry, cyan and violet particles, and the Month 01 Python and mathematics title">
+  <img src="assets/hero-banner.gif" alt="Looping AI and machine-learning banner with a rotating faceted 3D core, colorful orbital rings, luminous nodes, and the Month 01 Python and mathematics title">
 </p>
 
 <p align="center">
-  <sub>Original pre-rendered 3D-style loop · <a href="assets/hero-banner.png">Static poster fallback</a></sub>
+  <sub>Procedurally rendered 3D loop · <a href="assets/hero-banner.png">Static poster fallback</a></sub>
 </p>
 
 <h1 align="center">AI / ML ENGINEERING</h1>
@@ -22,7 +22,7 @@
 
 ## 00 / The Research Path
 
-The first month moves from programming fundamentals through scientific computing and mathematical ideas to small, verifiable machine-learning experiments. The banner is an original rendered GIF; the repository diagrams below remain static Mermaid visuals. The banner's wireframe geometry and particles animate without relying on JavaScript, custom CSS, or WebGL.
+The first month moves from programming fundamentals through scientific computing and mathematical ideas to small, verifiable machine-learning experiments. The banner is an original rendered GIF: a rotating faceted polyhedron, three colored orbital rings, and luminous data nodes animate as a pre-rendered image. The diagrams below remain static Mermaid visuals; no JavaScript, custom CSS, or live WebGL is required.
 
 ```mermaid
 flowchart LR
@@ -34,11 +34,11 @@ flowchart LR
 
     P --> S --> M --> L --> E
 
-    classDef python fill:#101d35,stroke:#47d7ff,color:#f4f8ff,stroke-width:2px;
-    classDef science fill:#151c3c,stroke:#668cff,color:#f4f8ff,stroke-width:2px;
-    classDef math fill:#211a42,stroke:#a78bfa,color:#f4f8ff,stroke-width:2px;
-    classDef ml fill:#171b3d,stroke:#58c7ff,color:#f4f8ff,stroke-width:2px;
-    classDef engineering fill:#111e2c,stroke:#5eead4,color:#f4f8ff,stroke-width:2px;
+    classDef python fill:#0b1d32,stroke:#35e4ff,color:#f7fbff,stroke-width:3px;
+    classDef science fill:#10271f,stroke:#54f0b0,color:#f7fbff,stroke-width:3px;
+    classDef math fill:#211332,stroke:#c084fc,color:#f7fbff,stroke-width:3px;
+    classDef ml fill:#32152a,stroke:#ff6ba6,color:#f7fbff,stroke-width:3px;
+    classDef engineering fill:#332012,stroke:#ffb454,color:#f7fbff,stroke-width:3px;
     class P python;
     class S science;
     class M math;
@@ -264,6 +264,10 @@ Mathematics becomes more concrete when it is implemented and evaluated, while tr
 
 ## 10 / Technology Stack
 
+<p align="center">
+  <img src="assets/technology-stack.svg" alt="Color-coded technology stack: Python, NumPy, Pandas, Matplotlib, scikit-learn, pytest, and unittest grouped by their role in the projects">
+</p>
+
 - **Python** and standard library modules for application structure, data access, tests, profiling, and timing.
 - **NumPy** for arrays and numerical operations.
 - **Pandas** for tabular data handling.
@@ -298,7 +302,7 @@ Ai-Ml-Month-01-Python-and-Maths/
 ├── Day-01-.../ through Day-25-.../   # Learning projects and three rest days
 ├── Day-26-Repository-Review-and-Cleanup/
 ├── Day-27-Month-01-Final-Review/
-├── assets/                           # Root README hero banner and static fallback
+├── assets/                           # Root README banner, poster, and stack graphic
 └── README.md                         # This portfolio overview
 ```
 
