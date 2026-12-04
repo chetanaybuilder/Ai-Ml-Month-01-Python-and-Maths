@@ -16,7 +16,7 @@ This milestone reviews the structure and documentation of the first month's repo
 
 ## What I Built
 
-The documentation cleanup covered all 25 existing day folders: 22 project entries and three rest-day reviews. The README structure was made consistent, project descriptions were aligned with the implementations, and the root README was created as a portfolio index. Relative links, documented script paths, and dependency-manifest paths were checked.
+The documentation cleanup covered the 25 original day folders (Days 1–25): 22 project entries and three rest-day reviews. The README structure was made consistent, project descriptions were aligned with the implementations, and the root README serves as a portfolio index. Relative links, documented script paths, and dependency-manifest paths were checked.
 
 This milestone did **not** refactor or reformat the 25 days of source code. The code review identified concrete follow-up opportunities—for example, clearer loop termination, complete ranked search output, reliable output-directory creation, and fairer benchmark comparisons—but those behavior changes remain future work.
 
