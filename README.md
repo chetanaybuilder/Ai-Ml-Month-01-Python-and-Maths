@@ -152,3 +152,8 @@ The checked-in code demonstrates a progression from Python control flow and data
 ## Future Roadmap
 
 Natural next steps based on the code are to strengthen automated tests, improve input and storage error handling, make benchmarks compare equivalent work across repeated runs, evaluate ML experiments across multiple splits, and document uncertainty alongside metrics. These are proposed improvements, not completed features.
+
+## Post-Month Review
+
+- [Day 26 — Repository Review and Documentation Cleanup](Day-26-Repository-Review-and-Cleanup/README.md): documents the review of all 25 day folders, the documentation standardization, and code-quality follow-ups. Source code was not refactored as part of this milestone.
+- [Day 27 — Month 01 Final Review](Day-27-Month-01-Final-Review/README.md): summarizes the month's verified projects and outlines a proposed Month 02 direction toward machine learning and deep learning.
