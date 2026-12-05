@@ -1,4 +1,6 @@
-# Day 25 — Polynomial Regression and the Bias–Variance Tradeoff
+# Day 25 — Polynomial Regression and the Bias–Variance Tradeoff 🚀
+
+<p align="center"><strong>Built by Chetanay Builder</strong></p>
 
 A reproducible synthetic-data experiment comparing polynomial regression models of degrees 1, 3, and 15.
 
