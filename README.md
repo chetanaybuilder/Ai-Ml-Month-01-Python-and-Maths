@@ -353,7 +353,7 @@ The next stage is planned study toward deeper **machine learning and deep learni
 </p>
 
 <p align="center">
-  <strong>CHETANAYBUILDER</strong><br>
+  <strong>🚀 CHETANAYBUILDER 🚀</strong><br>
   <em>Future AI Founder</em><br>
   <sub>Learning with purpose · building toward what’s next</sub>
 </p>
