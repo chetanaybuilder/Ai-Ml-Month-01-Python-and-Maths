@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title description">
+  <title id="title">Optimization landscape and PCA projection</title>
+  <desc id="description">A stylized Rosenbrock loss valley with a moving optimization marker sits beside a rotating PCA projection plane and eigenvectors.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070B14"/><stop offset=".55" stop-color="#0C1322"/><stop offset="1" stop-color="#170E2A"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#00F5D4"/><stop offset="1" stop-color="#49A8FF"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7B2CBF" stop-opacity=".8"/><stop offset="1" stop-color="#00F5D4" stop-opacity=".16"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .mesh { fill: none; stroke: #00F5D4; stroke-opacity: .38; stroke-width: 1.2; }
+    .trajectory { fill: none; stroke: #C390FF; stroke-width: 3; stroke-dasharray: 8 7; animation: trace 5s linear infinite; }
+    .ball { fill: #FFFFFF; stroke: #00F5D4; stroke-width: 4; filter: url(#glow); animation: descend 5s ease-in-out infinite; }
+    .plane { transform-box: fill-box; transform-origin: center; animation: tilt 8s ease-in-out infinite; }
+    .axisPulse { animation: breathe 3s ease-in-out infinite; }
+    @keyframes trace { to { stroke-dashoffset: -60; } }
+    @keyframes descend {
+      0% { transform: translate(0,0); }
+      68% { transform: translate(245px,144px); }
+      82%,100% { transform: translate(257px,152px); }
+    }
+    @keyframes tilt {
+      0%,100% { transform: perspective(700px) rotateY(-10deg) rotateX(7deg); }
+      50% { transform: perspective(700px) rotateY(10deg) rotateX(-5deg); }
+    }
+    @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+
+  <rect width="1200" height="340" rx="22" fill="url(#bg)"/>
+  <path d="M600 28V312" stroke="#8CA5C0" stroke-opacity=".17"/>
+  <text x="300" y="36" fill="#B7FFF4" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2">DAY 19 · ROSENBROCK OPTIMIZATION</text>
+  <text x="900" y="36" fill="#E3D0FF" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2">DAY 17 · PCA PROJECTION</text>
+
+  <g transform="translate(28 35)">
+    <path class="mesh" d="M55 250 C125 228 195 213 300 208 C400 203 455 215 525 238"/>
+    <path class="mesh" d="M62 226 C130 202 205 186 302 180 C397 174 465 190 520 215"/>
+    <path class="mesh" d="M70 201 C143 177 212 158 305 151 C394 145 461 163 512 190"/>
+    <path class="mesh" d="M82 176 C151 150 220 132 309 124 C393 118 456 138 500 165"/>
+    <path class="mesh" d="M97 151 C166 125 233 106 314 99 C391 95 450 112 487 139"/>
+    <path class="mesh" d="M118 127 C182 101 245 84 320 77 C390 73 441 89 470 115"/>
+    <path class="mesh" d="M88 250 C100 210 116 171 142 132"/>
+    <path class="mesh" d="M158 239 C170 197 187 154 211 111"/>
+    <path class="mesh" d="M232 225 C243 183 261 139 284 96"/>
+    <path class="mesh" d="M306 218 C317 177 334 132 356 88"/>
+    <path class="mesh" d="M380 220 C389 181 407 140 429 100"/>
+    <path class="mesh" d="M450 231 C458 197 474 163 493 128"/>
+    <path class="trajectory" d="M115 96 C168 117 208 151 245 178 C285 205 325 229 372 248"/>
+    <circle class="ball" cx="115" cy="96" r="8"/>
+    <circle cx="372" cy="248" r="5" fill="#00F5D4" filter="url(#glow)"/>
+    <text x="385" y="255" fill="#B6FFF1" font-size="11">minimum (1, 1)</text>
+    <text x="275" y="290" fill="#8DA7BE" text-anchor="middle" font-size="11">Stylized loss valley · trajectory illustration, not measured output</text>
+  </g>
+
+  <g class="plane" transform="translate(635 57)">
+    <path d="M255 38 480 122 285 220 60 136Z" fill="url(#violet)" stroke="#B77AFF" stroke-width="2"/>
+    <path d="M255 38V220M60 136 480 122M108 116 304 201M157 96 353 181M206 77 402 162" fill="none" stroke="#D3B4FF" stroke-opacity=".48"/>
+    <path d="M105 177 390 71" fill="none" stroke="#00F5D4" stroke-width="3" filter="url(#glow)"/>
+    <path d="m390 71-17 1 8 14" fill="none" stroke="#00F5D4" stroke-width="3"/>
+    <path d="M120 63 402 168" fill="none" stroke="#C390FF" stroke-width="2.5" filter="url(#glow)"/>
+    <path d="m402 168-16-5 5-14" fill="none" stroke="#C390FF" stroke-width="2.5"/>
+    <circle class="axisPulse" cx="255" cy="130" r="7" fill="#FFFFFF" filter="url(#glow)"/>
+    <text x="400" y="64" fill="#B6FFF1" font-size="12" font-weight="700">PC1</text>
+    <text x="110" y="58" fill="#E3D0FF" font-size="12" font-weight="700">PC2</text>
+    <text x="270" y="245" fill="#AFC0D0" text-anchor="middle" font-size="11">Projection plane · 64 input features → 10 components</text>
+  </g>
+</svg>

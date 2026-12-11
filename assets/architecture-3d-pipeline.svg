@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title description">
+  <title id="title">Month 01 3D engineering pipeline</title>
+  <desc id="description">Four isometric layers connect Python fundamentals and benchmarks to linear algebra, calculus and optimization, then applied machine-learning experiments. Labels use source filenames in this repository.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070B14"/><stop offset=".56" stop-color="#0B1221"/><stop offset="1" stop-color="#160D29"/>
+    </linearGradient>
+    <linearGradient id="cyanFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#103E48"/><stop offset="1" stop-color="#0A1B2A"/>
+    </linearGradient>
+    <linearGradient id="violetFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#42205F"/><stop offset="1" stop-color="#1C1533"/>
+    </linearGradient>
+    <linearGradient id="greenFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#155244"/><stop offset="1" stop-color="#0D2827"/>
+    </linearGradient>
+    <linearGradient id="amberFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#53341B"/><stop offset="1" stop-color="#291A18"/>
+    </linearGradient>
+    <linearGradient id="cyanStroke">
+      <stop stop-color="#00F5D4"/><stop offset="1" stop-color="#57A9FF"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .platform { animation: hover 5s ease-in-out infinite; }
+    .p2 { animation-delay: -.8s; } .p3 { animation-delay: -1.6s; } .p4 { animation-delay: -2.4s; }
+    .packet { fill: #00F5D4; filter: url(#glow); }
+    .pipe { fill: none; stroke: #327A8D; stroke-width: 2; stroke-dasharray: 6 8; }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+
+  <rect width="1200" height="500" rx="24" fill="url(#bg)"/>
+  <path d="M0 435H1200" stroke="#00F5D4" stroke-opacity=".12"/>
+  <text x="600" y="38" fill="#DAFFF9" font-size="19" font-weight="700" text-anchor="middle" letter-spacing="3">A LAYERED LEARNING SYSTEM · NOT A SINGLE RUNTIME APPLICATION</text>
+
+  <g class="platform" transform="translate(0,-40)">
+    <path d="M600 82 1030 134 600 186 170 134Z" fill="#121A2E" stroke="#FFBE73" stroke-opacity=".9" stroke-width="2"/>
+    <path d="M170 134 600 186 600 205 170 153Z" fill="#211A1D" stroke="#FFBE73" stroke-opacity=".5"/>
+    <path d="M600 186 1030 134 1030 153 600 205Z" fill="#35231D" stroke="#FFBE73" stroke-opacity=".6"/>
+    <text x="600" y="123" text-anchor="middle" fill="#FFE0B4" font-size="13" font-weight="700" letter-spacing="1.6">LAYER 4 · CAPSTONE-STYLE ML WORKFLOWS</text>
+    <text x="600" y="144" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">TF-IDF · PCA + KNN · polynomial regression</text>
+    <text x="600" y="164" text-anchor="middle" fill="#C5C6D3" font-size="11">main.py · TF-IDF · PCA + KNN · polynomial regression · Days 15 / 20 / 25</text>
+  </g>
+  <g class="platform p2" transform="translate(0,-45)">
+    <path d="M600 190 1030 242 600 294 170 242Z" fill="#111B2B" stroke="#6BE8D3" stroke-opacity=".92" stroke-width="2"/>
+    <path d="M170 242 600 294 600 313 170 261Z" fill="#102725" stroke="#6BE8D3" stroke-opacity=".5"/>
+    <path d="M600 294 1030 242 1030 261 600 313Z" fill="#123B34" stroke="#6BE8D3" stroke-opacity=".6"/>
+    <text x="600" y="231" text-anchor="middle" fill="#B6FFF0" font-size="13" font-weight="700" letter-spacing="1.6">LAYER 3 · CALCULUS · OPTIMIZATION · PROBABILITY</text>
+    <text x="600" y="252" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">Finite differences · Rosenbrock optimizers · entropy</text>
+    <text x="600" y="272" text-anchor="middle" fill="#B7D9D3" font-size="11">main.py · finite differences · Adam · entropy · Days 18 / 19 / 23 / 24</text>
+  </g>
+  <g class="platform p3" transform="translate(0,-50)">
+    <path d="M600 298 1030 350 600 402 170 350Z" fill="#17142A" stroke="#C390FF" stroke-opacity=".94" stroke-width="2"/>
+    <path d="M170 350 600 402 600 421 170 369Z" fill="#21172E" stroke="#C390FF" stroke-opacity=".5"/>
+    <path d="M600 402 1030 350 1030 369 600 421Z" fill="#352047" stroke="#C390FF" stroke-opacity=".6"/>
+    <text x="600" y="339" text-anchor="middle" fill="#E5CEFF" font-size="13" font-weight="700" letter-spacing="1.6">LAYER 2 · LINEAR ALGEBRA · MATRIX ENGINE</text>
+    <text x="600" y="360" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">Matrix products · normal equation · SVD · PCA</text>
+    <text x="600" y="380" text-anchor="middle" fill="#CDC1E0" font-size="11">Matrix.py · Linear.py · main.py (Day 17) · matrix products · SVD / PCA</text>
+  </g>
+  <g class="platform p4" transform="translate(0,-55)">
+    <path d="M600 406 1030 458 600 510 170 458Z" fill="url(#cyanFace)" stroke="#00F5D4" stroke-opacity=".95" stroke-width="2"/>
+    <path d="M170 458 600 510 600 529 170 477Z" fill="#0B202A" stroke="#00F5D4" stroke-opacity=".5"/>
+    <path d="M600 510 1030 458 1030 477 600 529Z" fill="#0E3340" stroke="#00F5D4" stroke-opacity=".6"/>
+    <text x="600" y="447" text-anchor="middle" fill="#B8FFF4" font-size="13" font-weight="700" letter-spacing="1.6">LAYER 1 · PYTHON INTERNALS · BENCHMARKS</text>
+    <text x="600" y="468" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">CLI · modules · data structures · vectorization</text>
+    <text x="600" y="488" text-anchor="middle" fill="#B6D7E2" font-size="11">Number.py · text_analyzer.py · operation.py · main.py (Day 10 benchmark)</text>
+  </g>
+
+  <g class="pipe">
+    <path d="M1058 405 C1128 365 1128 338 1058 300"/>
+    <path d="M1058 300 C1128 262 1128 233 1058 195"/>
+    <path d="M1058 195 C1128 157 1128 128 1058 90"/>
+  </g>
+  <g>
+    <circle class="packet pulse" r="5">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M1058 405 C1128 365 1128 338 1058 300"/>
+    </circle>
+    <circle class="packet pulse" r="5">
+      <animateMotion dur="3.2s" begin="-.9s" repeatCount="indefinite" path="M1058 300 C1128 262 1128 233 1058 195"/>
+    </circle>
+    <circle class="packet pulse" r="5">
+      <animateMotion dur="3.2s" begin="-1.8s" repeatCount="indefinite" path="M1058 195 C1128 157 1128 128 1058 90"/>
+    </circle>
+  </g>
+  <text x="1136" y="250" fill="#91B3C9" font-size="10" text-anchor="middle" transform="rotate(-90 1136 250)" letter-spacing="2">DATA / IDEAS FLOW UP</text>
+</svg>
