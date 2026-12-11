@@ -1,354 +1,365 @@
-
 <p align="center">
-  <img src="assets/hero-banner.gif" alt="Looping 3D-style AI and machine-learning banner with a luminous geometric core, orbiting rings, and Month 01 Python and mathematics" width="900">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:07111f,50:142744,100:1b0d32&height=220&section=header&text=PYTHON%20%2B%20MATHEMATICS&fontSize=42&fontColor=EAFBFF&animation=fadeIn&fontAlignY=38&desc=MONTH%2001%20%E2%80%A2%20AI%2FML%20FOUNDATIONS&descAlignY=60&descSize=18" alt="Capsule Render header for Python and mathematics foundations">
 </p>
 
 <p align="center">
-  <a href="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white"><img src="https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
-  <a href="https://img.shields.io/badge/NumPy-Array%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white"><img src="https://img.shields.io/badge/NumPy-Array%20Computing-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"></a>
-  <a href="https://img.shields.io/badge/Pandas-Data%20Handling-150458?style=for-the-badge&logo=pandas&logoColor=white"><img src="https://img.shields.io/badge/Pandas-Data%20Handling-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"></a>
-  <a href="https://img.shields.io/badge/Matplotlib-Visualization-11557c?style=for-the-badge&logo=matplotlib&logoColor=white"><img src="https://img.shields.io/badge/Matplotlib-Visualization-11557c?style=for-the-badge&logo=matplotlib&logoColor=white" alt="Matplotlib"></a>
-  <a href="https://img.shields.io/badge/scikit--learn-ML%20Foundations-f7931e?style=for-the-badge&logo=scikit-learn&logoColor=white"><img src="https://img.shields.io/badge/scikit--learn-ML%20Foundations-f7931e?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="scikit-learn"></a>
-  <a href="https://img.shields.io/badge/pytest-unit%20testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white"><img src="https://img.shields.io/badge/pytest-unit%20testing-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest"></a>
-</p>
-
-<h1 align="center">AI / ML ENGINEERING</h1>
-
-<p align="center">
-  <strong>MONTH 01 · PYTHON &amp; MATHEMATICS</strong><br>
-  <em>From Python fundamentals to the mathematical foundations of machine learning.</em>
+  <img src="assets/hero-banner.gif" alt="Animated geometric computational core for Month 01" width="860">
 </p>
 
 <p align="center">
-  A code-backed record of projects, experiments, recovery days, and the next steps in an engineering learning journey.
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&duration=2800&pause=700&color=00E7FF&center=true&vCenter=true&width=850&lines=Python+internals+%E2%86%92+numerical+computing;Linear+algebra+%E2%86%92+optimization+%E2%86%92+ML;Build+from+first+principles%2C+inspect+every+trade-off" alt="Typing animation summarizing the learning path">
 </p>
 
 <p align="center">
-  <b>27 Days</b> · <b>22 Projects</b> · <b>3 Rest Days</b> · <b>43 Python Files</b> · <b>28 READMEs</b>
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/NumPy-numerical%20computing-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy">
+  <img src="https://img.shields.io/badge/Pandas-data%20workflows-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/scikit--learn-ML%20experiments-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/day%20folders-27-7C3AED?style=for-the-badge" alt="27 day folders">
 </p>
 
----
+<h1 align="center">AI / ML ENGINEERING · MONTH 01</h1>
 
-<details>
-<summary><strong>📋 Table of Contents</strong></summary>
+<p align="center">
+  <strong>Python, mathematics, scientific computing, and machine-learning foundations</strong><br>
+  Build the mechanics. Inspect the math. Measure the result.
+</p>
 
-- [01 / Month at a Glance](#01--month-at-a-glance)
-- [02 / The Research Path](#02--the-research-path)
-- [03 / Learning Stages](#03--learning-stages)
-- [04 / Engineering Projects](#04--engineering-projects)
-- [05 / Visual Evidence](#05--visual-evidence)
-- [06 / Mathematical and AI Visual Notes](#06--mathematical-and-ai-visual-notes)
-- [Day-by-day navigation](#day-by-day-navigation)
-- [07 / Month 01 Review](#07--month-01-review)
-- [08 / Technology Stack](#08--technology-stack)
-- [09 / Installation and Use](#09--installation-and-use)
-- [10 / Repository Structure](#10--repository-structure)
-- [11 / Month 02 Preview](#11--month-02-preview)
-
-</details>
-
----
-
-## 01 / Month at a Glance
-
-Month 01 builds from Python programming into scientific computing, mathematical methods, and introductory machine-learning experiments. The repository contains **25 original days**: **22 project days** and **three planned rest and review days**. Days 26 and 27 are documentation milestones, not additional code projects.
-
-| Milestone | Verified scope |
-|---|---|
-| Original learning month | 25 days: 22 project entries and three rest/review days |
-| Recovery points | Day 7 after Days 1–6; Day 14 after Days 8–13; Day 21 after Days 15–20 |
-| Follow-up documentation | Day 26 repository review; Day 27 month-end review |
-| Repository inventory | 27 day folders, 28 READMEs, 43 Python files, two test modules with eight cases |
-
-<blockquote>
-<strong>Engineering philosophy:</strong> Understand the mathematics. Implement the idea. Test the result. Document the limitations.
-</blockquote>
-
-## 02 / The Research Path
-
-The hero is a looping animated GIF of a geometric computational core and orbiting data-like structures. GitHub can display the animation, but it does not run WebGL or JavaScript inside README content. The diagrams below are static Mermaid graphics. GitHub controls the rendered font family, so this README uses its native typography, headings, tables, and restrained HTML.
-
-```mermaid
-flowchart LR
-    P["01 · PYTHON FOUNDATIONS<br/>programming · files · packages"]
-    S["02 · SCIENTIFIC COMPUTING<br/>arrays · tables · visualization"]
-    M["03 · MATHEMATICAL FOUNDATIONS<br/>matrices · gradients · information"]
-    L["04 · MACHINE-LEARNING FOUNDATIONS<br/>features · models · evaluation"]
-    E["05 · ENGINEERING PROJECTS<br/>data workflows · experiments · outputs"]
-
-    P --> S --> M --> L --> E
-
-    classDef python fill:#0b1d32,stroke:#35e4ff,color:#f7fbff,stroke-width:3px;
-    classDef science fill:#10271f,stroke:#54f0b0,color:#f7fbff,stroke-width:3px;
-    classDef math fill:#211332,stroke:#c084fc,color:#f7fbff,stroke-width:3px;
-    classDef ml fill:#32152a,stroke:#ff6ba6,color:#f7fbff,stroke-width:3px;
-    classDef engineering fill:#332012,stroke:#ffb454,color:#f7fbff,stroke-width:3px;
-    class P python;
-    class S science;
-    class M math;
-    class L ml;
-    class E engineering;
-```
-
-## 03 / Learning Stages
-
-### Stage 01 · Python Foundations
-
-Interactive scripts grow into modular applications. The work covers input validation, control flow, strings and dictionaries, file and JSON handling, classes, packages, tests, decorators, and generators. Day 7 is a planned recovery and review day, not a coding project.
-
-### Stage 02 · Scientific Computing
-
-Array operations and vectorization lead into tabular data cleaning, plotting, profiling, and small timing exercises. The timing examples are learning exercises, not general performance benchmarks. Day 14 is a planned rest and review day.
-
-### Stage 03 · Mathematical Foundations
-
-Projects make selected ideas executable: matrix products and the normal equation, SVD and PCA, numerical gradient checks, iterative optimization, loss functions, entropy, and KL divergence. Day 17 is one project: SVD is a matrix-decomposition method, while PCA demonstrates dimensionality reduction with machine-learning applications.
-
-### Stage 04 · Machine-Learning Foundations
-
-The repository includes TF-IDF similarity search, a small word-count classification example, PCA plus KNN on face data, and polynomial regression evaluated with held-out mean squared error. These are foundational exercises, not production models. Day 21 is a planned rest and review day.
-
-## 04 / Engineering Projects
-
-Selected projects below link to their implementation notes. The project descriptions reflect checked-in code and outputs; they do not imply production readiness.
-
-| Project | What it does | Concepts | Technologies |
-|---|---|---|---|
-| [Study Tracker](Day-06-weekly-project/README.md) | Stores study sessions in JSON and summarizes recorded time | Modular CLI, persistence, statistics | Python standard library |
-| [Log Streaming Engine](Day-08-Large-File-Streaming-Engine/README.md) | Processes log records lazily and writes a JSON summary | Generators, filtering, aggregation | Python standard library |
-| [NumPy Vectorization](Day-10-Numpy-Vectorization-Benchmark/README.md) | Compares loop-based and array-based operations | Arrays, vectorization, timing | Python, NumPy |
-| [Student Dataset Cleaner](Day-11-Pandas-Student-Dataset-Cleaner/README.md) | Cleans a CSV and groups mark statistics by class | Tabular data cleaning and aggregation | Pandas |
-| [TF-IDF Similarity Search](Day-15-Cosine-Similarity-Search-Engine/README.md) | Scores sentence similarity and calculates a ranked candidate list | TF-IDF, cosine similarity | NumPy, scikit-learn |
-| [SVD and PCA](Day-17-Sdv-Pca/README.md) | Applies matrix decomposition and dimensionality reduction to image data | SVD, PCA, reconstruction | NumPy, Matplotlib, scikit-learn |
-| [Eigenfaces](Day-20-Weekly-project/README.md) | Tests PCA feature counts with a KNN classifier | PCA, classification, held-out evaluation | NumPy, Matplotlib, scikit-learn |
-| [Bias–Variance Experiment](Day-25-Ml-Fundamentals/README.md) | Compares polynomial pipelines of degrees 1, 3, and 15 | Polynomial features, train/test evaluation | NumPy, Matplotlib, scikit-learn |
-
-Day 20 loads the Olivetti Faces dataset through scikit-learn; its first run may require network access. The repository includes saved result images. No new runtime accuracy measurement was produced for this README audit.
-
-## 05 / Visual Evidence
-
-These are checked-in project outputs, not illustrative replacements. The Day 25 result directory is named `result` (singular).
-
-<table>
+<table align="center">
   <tr>
-    <td><b>SVD and PCA reconstruction · Day 17</b></td>
-    <td><b>Eigenfaces samples · Day 20</b></td>
-  </tr>
-  <tr>
-    <td><img src="Day-17-Sdv-Pca/svd_pca_comparison.png" alt="Original digit, low-rank SVD reconstruction, and PCA reconstruction" width="400"></td>
-    <td><img src="Day-20-Weekly-project/results/sample_faces.png" alt="Sample faces from the checked-in Olivetti Faces output" width="400"></td>
-  </tr>
-  <tr>
-    <td><b>Eigenfaces accuracy by component count · Day 20</b></td>
-    <td><b>Polynomial regression curves · Day 25</b></td>
-  </tr>
-  <tr>
-    <td><img src="Day-20-Weekly-project/results/accuracy_vs_components.png" alt="Checked-in accuracy-versus-components chart" width="400"></td>
-    <td><img src="Day-25-Ml-Fundamentals/result/bias_variance_tradeoff.png" alt="Polynomial regression curves from the checked-in experiment" width="400"></td>
+    <td align="center"><strong>27</strong><br>day folders</td>
+    <td align="center"><strong>22</strong><br>project days</td>
+    <td align="center"><strong>43</strong><br>Python files</td>
+    <td align="center"><strong>8</strong><br>checked-in test cases</td>
+    <td align="center"><strong>113</strong><br>tracked files</td>
   </tr>
 </table>
 
-## 06 / Mathematical and AI Visual Notes
-
-The diagram traces workflows represented in the source. It is a conceptual map, not a claim that Month 01 implements a neural network.
-
-```mermaid
-flowchart LR
-    T["Sentences"] --> TF["TF-IDF features"]
-    TF --> C["Cosine similarity"]
-    C --> R["Candidate ranking"]
-
-    X["Image data"] --> SVD["SVD / PCA"]
-    SVD --> V["Reconstruction or projection"]
-    F["Face data"] --> PCA["PCA features"]
-    PCA --> KNN["KNN classification"]
-    KNN --> A["Held-out evaluation"]
-
-    I["Input values"] --> PF["Polynomial features"]
-    PF --> LR["Linear regression"]
-    LR --> MSE["Test-set MSE"]
-
-    classDef data fill:#0b1d32,stroke:#35e4ff,color:#f7fbff,stroke-width:2px;
-    classDef transform fill:#211332,stroke:#c084fc,color:#f7fbff,stroke-width:2px;
-    classDef model fill:#32152a,stroke:#ff6ba6,color:#f7fbff,stroke-width:2px;
-    classDef result fill:#10271f,stroke:#54f0b0,color:#f7fbff,stroke-width:2px;
-    class T,X,F,I data;
-    class TF,SVD,V,PCA,PF transform;
-    class C,KNN,LR model;
-    class R,A,MSE result;
-```
-
-Neural networks and deep learning are not implemented in the Month 01 project folders. The following is a concept preview for future study only:
-
-```mermaid
-flowchart LR
-    I1["Input x1"] --> H1["Hidden unit"]
-    I1 --> H2["Hidden unit"]
-    I2["Input x2"] --> H1
-    I2 --> H2
-    H1 --> O["Output y"]
-    H2 --> O
-
-    classDef input fill:#0b1d32,stroke:#35e4ff,color:#f7fbff,stroke-width:2px;
-    classDef hidden fill:#211332,stroke:#c084fc,color:#f7fbff,stroke-width:2px;
-    classDef output fill:#32152a,stroke:#ff6ba6,color:#f7fbff,stroke-width:2px;
-    class I1,I2 input;
-    class H1,H2 hidden;
-    class O output;
-```
-
-## Day-by-day navigation
-
-### Monthly progress map
-
-The recovery milestones are deliberate. Days 26 and 27 document and consolidate the month; they are not additional implementation days.
-
-```mermaid
-flowchart LR
-    W1["WEEK 1 · DAYS 1–6<br/>Python projects"] --> R1["DAY 7<br/>Rest and review"]
-    R1 --> W2["WEEK 2 · DAYS 8–13<br/>Streaming and scientific computing"]
-    W2 --> R2["DAY 14<br/>Rest and review"]
-    R2 --> W3["WEEK 3 · DAYS 15–20<br/>Search, mathematics, Eigenfaces"]
-    W3 --> R3["DAY 21<br/>Rest and review"]
-    R3 --> W4["WEEK 4 · DAYS 22–25<br/>ML foundations"]
-    W4 --> DOC["DAYS 26–27<br/>Documentation milestones"]
-
-    classDef projects fill:#0b1d32,stroke:#35e4ff,color:#f7fbff,stroke-width:2px;
-    classDef rest fill:#211332,stroke:#c084fc,color:#f7fbff,stroke-width:2px;
-    classDef docs fill:#332012,stroke:#ffb454,color:#f7fbff,stroke-width:2px;
-    class W1,W2,W3,W4 projects;
-    class R1,R2,R3 rest;
-    class DOC docs;
-```
-
-| Day | Entry | Type | Verified focus |
-|---:|---|---|---|
-| 01 | [Number Guessing Game](Day-01-Number-guessing-game/README.md) | Project | CLI input, validation, random numbers |
-| 02 | [Word Frequency Analyzer](Day-02-Word-Frequency-Analyzer/README.md) | Project | Text normalization and dictionary counts |
-| 03 | [Log Parser and JSON Reporter](Day-03-Log-file-parser-and-json-reporter/README.md) | Project | File parsing and JSON output |
-| 04 | [Bank Account OOP](Day-04-Bank-Account-Management-OOP/README.md) | Project | Classes and validated state |
-| 05 | [Calculator Package and Tests](Day-05-Python-Modules-Packages-Testing/README.md) | Project | Modules, packages, and pytest |
-| 06 | [Study Tracker](Day-06-weekly-project/README.md) | Project | Modular CLI and JSON persistence |
-| 07 | [Rest and Weekly Review](Day-07-rest-day/README.md) | Rest/review | Planned recovery after Days 1–6 |
-| 08 | [Log Streaming](Day-08-Large-File-Streaming-Engine/README.md) | Project | Generators and severity counts |
-| 09 | [Smart Function Manager](Day-09-Smart-Function-Manager/README.md) | Project | Decorators and closures |
-| 10 | [NumPy Vectorization](Day-10-Numpy-Vectorization-Benchmark/README.md) | Project | Array arithmetic and timing |
-| 11 | [Pandas Data Cleaner](Day-11-Pandas-Student-Dataset-Cleaner/README.md) | Project | CSV cleaning and aggregation |
-| 12 | [Matplotlib and Profiling](Day-12-Matplotlib-Profiling/README.md) | Project | Plotting and basic profiling |
-| 13 | [Weekly Data Analysis](Day-13-Weekly-Project/README.md) | Project | Sales analysis and visualizations |
-| 14 | [Rest and Weekly Review](Day-14-Rest-Day/README.md) | Rest/review | Planned recovery after Days 8–13 |
-| 15 | [Similarity Search](Day-15-Cosine-Similarity-Search-Engine/README.md) | Project | TF-IDF and cosine similarity |
-| 16 | [Matrices and Regression](Day-16-Matrix-and-Linear-Regression/README.md) | Project | Matrix multiplication and normal equation |
-| 17 | [SVD and PCA](Day-17-Sdv-Pca/README.md) | Project | Matrix decomposition and dimensionality reduction |
-| 18 | [Gradient Check](Day-18-Calculus/README.md) | Project | Analytical and numerical gradients |
-| 19 | [Optimizers](Day-19-Optimizers/README.md) | Project | Iterative optimization |
-| 20 | [Eigenfaces Weekly Project](Day-20-Weekly-project/README.md) | Project | PCA and KNN |
-| 21 | [Rest and Weekly Review](Day-21-Rest/README.md) | Rest/review | Planned recovery after Days 15–20 |
-| 22 | [Naive Bayes Example](Day-22-Naive-Bay-Spam-Classifier/README.md) | Project | Toy word-count scoring |
-| 23 | [Loss Functions](Day-23-Loss-Function/README.md) | Project | MSE and binary cross-entropy |
-| 24 | [Entropy](Day-24-Entropy/README.md) | Project | Entropy and KL divergence |
-| 25 | [ML Fundamentals](Day-25-Ml-Fundamentals/README.md) | Project | Polynomial regression and test MSE |
-| 26 | [Repository Review](Day-26-Repository-Review-and-Cleanup/README.md) | Documentation | Structure and documentation review; no code refactor |
-| 27 | [Month 01 Final Review](Day-27-Month-01-Final-Review/README.md) | Documentation | Consolidation and proposed next direction |
-
-## 07 / Month 01 Review
-
-### What I learned
-
-- **Programming:** input handling, control flow, strings, functions, classes, exceptions, modules, packages, decorators, generators, and tests.
-- **Scientific computing:** NumPy arrays and vectorization, Pandas transformations, Matplotlib figures, and basic profiling and timing.
-- **Mathematics:** matrix operations, least-squares regression, SVD/PCA, derivatives, gradients, optimization, entropy, and divergence.
-- **ML foundations:** TF-IDF features, similarity search, toy word-count scoring, PCA plus KNN, polynomial regression, and held-out evaluation.
-
-### What I built
-
-The 22 project days include small command-line programs, file and JSON workflows, data analysis, mathematical exercises, and introductory ML experiments. Larger examples include the Study Tracker, streaming log summary, TF-IDF search, Eigenfaces PCA+KNN experiment, and polynomial-regression comparison. The rest days are recovery and review milestones; Days 26 and 27 are documentation-only.
-
-### Engineering skills developed
-
-- Organizing code into modules with distinct responsibilities.
-- Using JSON and CSV for small data workflows.
-- Exercising functionality with pytest and `unittest` where tests exist.
-- Checking documented commands, dependencies, outputs, and limitations against source.
-
-### Challenges and areas to revisit
-
-- Day 6's storage helper can return an empty list after some read or JSON errors.
-- Day 6's manifest declares pytest, while its application and tests use the standard library.
-- Day 10 compares non-equivalent filtering outputs in its timing exercise.
-- Day 13's plotting script expects a `charts/` directory to exist.
-- Day 15 opens `data/sentences.txt`, but the checked-in input is at the project root; its ranking loop also prints only one result.
-- Day 16 evaluates its small regression fit on the same samples used to estimate the parameters.
-- Day 19's stochastic update is not seeded, which limits repeatability.
-
-<blockquote>
-These are source observations, not changes made by this documentation update. The audit did not execute project programs or reproduce runtime metrics.
-</blockquote>
-
-## 08 / Technology Stack
-
 <p align="center">
-  <img src="assets/technology-stack.svg" alt="Color-coded technology stack: Python, NumPy, Pandas, Matplotlib, scikit-learn, pytest, and unittest grouped by their role in the projects">
+  <sub>Three recovery/review days · Two documentation milestones · No root-level dependency environment</sub>
 </p>
-
-- **Python** and the standard library for application structure, file access, testing, profiling, and timing.
-- **NumPy** for arrays and numerical operations.
-- **Pandas** for tabular data handling.
-- **Matplotlib** for visual outputs.
-- **scikit-learn** for TF-IDF, regression, PCA, train/test splitting, and KNN.
-- **pytest** and **unittest** in the projects that include tests.
-
-Dependencies are project-specific. There is no shared root requirements file.
-
-## 09 / Installation and Use
-
-Run each project from its own directory and follow that day's README. For example, Day 25:
-
-```bash
-cd Day-25-Ml-Fundamentals
-python -m venv .venv
-```
-
-Activate the environment for your shell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-```bash
-source .venv/bin/activate
-```
-
-Then install the dependencies and run the project:
-
-```bash
-python -m pip install -r Requirement.txt
-python main.py
-```
-
-`Requirement.txt` is the Day 25 manifest; it is not a root-level dependency file. Other projects may use a differently named manifest or only the Python standard library. Check the linked project README before installing.
-
-## 10 / Repository Structure
-
-```text
-Ai-Ml-Month-01-Python-and-Maths/
-├── Day-01-.../ through Day-25-.../   # Projects and three rest/review days
-├── Day-26-Repository-Review-and-Cleanup/
-├── Day-27-Month-01-Final-Review/
-├── assets/                           # Hero animation, poster, and stack graphic
-└── README.md                         # This portfolio overview
-```
-
-The 27 day folders each have a README. The repository includes 43 Python files, two test modules, project-level dependency manifests, checked-in data and result files, and no Jupyter notebooks or root application package.
-
-## 11 / Month 02 Preview
-
-The next stage is planned study toward deeper **machine learning and deep learning**: strengthen data preparation and evaluation, work through supervised and unsupervised methods more systematically, then progress to neural-network fundamentals and small deep-learning experiments. This is a roadmap, not work completed in Month 01.
 
 ---
 
+## What this repository is
+
+Month 01 is a source-backed learning sequence from Python fundamentals to small numerical and machine-learning experiments. It favors executable building blocks over black-box abstraction: count tokens with dictionaries, read records with generators, construct matrices and gradients, compare optimization updates, and inspect held-out model behavior.
+
+The repository is a collection of **independent daily projects**, not one installable application. Days 1–25 contain 22 project entries and three recovery/review entries (Days 7, 14, and 21); Days 26–27 document and review the month. Dependencies and working directories are project-specific.
+
+<blockquote>
+  <strong>Engineering approach:</strong> derive a small idea, implement it visibly, test what can be tested, and document its limits.
+</blockquote>
+
+## Architecture
+
+The layers below describe connections represented by the checked-in projects. This is a conceptual map, not a single runtime pipeline.
+
 <p align="center">
-  <strong>Understand the idea. Implement the workflow. Verify the result.</strong><br>
+  <img src="assets/architecture-stack.svg" alt="Isometric architecture diagram connecting Python application patterns, numerical mathematics, data and machine-learning workflows, and project outputs" width="900">
+</p>
+
+<p align="center">
+  <img src="assets/technology-stack.svg" alt="Python, NumPy, Pandas, Matplotlib, scikit-learn, pytest, and unittest technology stack" width="900">
+</p>
+
+| Layer | What is actually present | Example days |
+|---|---|---|
+| Python internals and CLI | Input loops, functions, dictionaries, classes, modules, decorators, generators, JSON and file workflows | 1–9 |
+| Numerical foundation | NumPy arrays, vectorization timing, matrix products, least-squares equations, gradients, losses and information measures | 10, 16–19, 23–24 |
+| Data and visualization | CSV cleanup, grouped analysis, charts, profiling and runtime timing | 11–13 |
+| ML workflows | TF-IDF ranking, toy word-count classification, PCA, KNN and polynomial regression | 15, 17, 20, 22, 25 |
+| Evidence and quality | CLI output, JSON reports, figures, checked-in results, pytest and unittest examples | 3, 5–6, 8, 10–13, 17, 20, 25 |
+
+## Repository map: all 27 days
+
+The links below point to the existing day-level documentation. Source filenames and the checked-in inputs/outputs are named explicitly; **rest/review days and the final documentation days do not contain application code**.
+
+| Day | Folder / actual implementation and data files | Domain |
+|---:|---|---|
+| [01](Day-01-Number-guessing-game/README.md) | [`Number.py`](Day-01-Number-guessing-game/Number.py) | Number-guessing CLI; random number, bounded guesses |
+| [02](Day-02-Word-Frequency-Analyzer/README.md) | [`text_analyzer.py`](Day-02-Word-Frequency-Analyzer/text_analyzer.py) | Text normalization and word-frequency counting |
+| [03](Day-03-Log-file-parser-and-json-reporter/README.md) | [`main.py`](Day-03-Log-file-parser-and-json-reporter/main.py), [`app.log`](Day-03-Log-file-parser-and-json-reporter/app.log), [`summary.json`](Day-03-Log-file-parser-and-json-reporter/summary.json) | Log classification and JSON reporting |
+| [04](Day-04-Bank-Account-Management-OOP/README.md) | [`main.py`](Day-04-Bank-Account-Management-OOP/main.py) | `BankAccount` class, validation, dunder methods |
+| [05](Day-05-Python-Modules-Packages-Testing/README.md) | [`main.py`](Day-05-Python-Modules-Packages-Testing/main.py), [`calculator/`](Day-05-Python-Modules-Packages-Testing/calculator/), [`tests/test_calculator.py`](Day-05-Python-Modules-Packages-Testing/tests/test_calculator.py), [`requirements-dev.txt`](Day-05-Python-Modules-Packages-Testing/requirements-dev.txt) | Arithmetic package, interactive CLI, pytest |
+| [06](Day-06-weekly-project/README.md) | [`main.py`](Day-06-weekly-project/main.py), [`trackers/`](Day-06-weekly-project/trackers/), [`tests/test_operation.py`](Day-06-weekly-project/tests/test_operation.py), [`data/session.json`](Day-06-weekly-project/data/session.json) | JSON-backed study tracker and statistics |
+| [07](Day-07-rest-day/README.md) | Recovery/review entry | Week-one consolidation; no code |
+| [08](Day-08-Large-File-Streaming-Engine/README.md) | [`main.py`](Day-08-Large-File-Streaming-Engine/main.py), [`src/`](Day-08-Large-File-Streaming-Engine/src/), [`data/sample.log`](Day-08-Large-File-Streaming-Engine/data/sample.log), [`report.json`](Day-08-Large-File-Streaming-Engine/report.json) | Generator-based log summary |
+| [09](Day-09-Smart-Function-Manager/README.md) | [`main.py`](Day-09-Smart-Function-Manager/main.py), [`decorators/manager.py`](Day-09-Smart-Function-Manager/decorators/manager.py) | Decorator, closure state and call logging |
+| [10](Day-10-Numpy-Vectorization-Benchmark/README.md) | [`main.py`](Day-10-Numpy-Vectorization-Benchmark/main.py) | Million-element Python vs NumPy timing exercise |
+| [11](Day-11-Pandas-Student-Dataset-Cleaner/README.md) | [`main.py`](Day-11-Pandas-Student-Dataset-Cleaner/main.py), [`data/messy_student.csv`](Day-11-Pandas-Student-Dataset-Cleaner/data/messy_student.csv) | Pandas cleaning, imputation and grouped summaries |
+| [12](Day-12-Matplotlib-Profiling/README.md) | [`main.py`](Day-12-Matplotlib-Profiling/main.py), [`data/data.txt`](Day-12-Matplotlib-Profiling/data/data.txt) | Charting, cProfile, pstats and timeit |
+| [13](Day-13-Weekly-Project/README.md) | [`analysis.py`](Day-13-Weekly-Project/analysis.py), [`main.py`](Day-13-Weekly-Project/main.py), [`vectorization.py`](Day-13-Weekly-Project/vectorization.py), [`visualization.py`](Day-13-Weekly-Project/visualization.py), [`data/dataset.csv`](Day-13-Weekly-Project/data/dataset.csv) | Sales analysis, a vectorization comparison and charts |
+| [14](Day-14-Rest-Day/README.md) | Recovery/review entry | Week-two consolidation; no code |
+| [15](Day-15-Cosine-Similarity-Search-Engine/README.md) | [`main.py`](Day-15-Cosine-Similarity-Search-Engine/main.py), [`sentences.txt`](Day-15-Cosine-Similarity-Search-Engine/sentences.txt) | TF-IDF and cosine-similarity ranking exercise |
+| [16](Day-16-Matrix-and-Linear-Regression/README.md) | [`Project-01-Matrix-Multiplication/Matrix.py`](Day-16-Matrix-and-Linear-Regression/Project-01-Matrix-Multiplication/Matrix.py), [`Project-02-Linear-Regression/Linear.py`](Day-16-Matrix-and-Linear-Regression/Project-02-Linear-Regression/Linear.py) | Matrix product and normal-equation regression |
+| [17](Day-17-Sdv-Pca/README.md) | [`main.py`](Day-17-Sdv-Pca/main.py), [`svd_pca_comparison.png`](Day-17-Sdv-Pca/svd_pca_comparison.png) | SVD reconstruction and PCA on digits |
+| [18](Day-18-Calculus/README.md) | [`main.py`](Day-18-Calculus/main.py) | Analytical gradient and central-difference check |
+| [19](Day-19-Optimizers/README.md) | [`main.py`](Day-19-Optimizers/main.py) | Gradient descent, stochastic variant, Momentum and Adam |
+| [20](Day-20-Weekly-project/README.md) | [`main.py`](Day-20-Weekly-project/main.py), [`results/`](Day-20-Weekly-project/results/) | PCA + 3-neighbor KNN Eigenfaces experiment |
+| [21](Day-21-Rest/README.md) | Recovery/review entry | Week-three consolidation; no code |
+| [22](Day-22-Naive-Bay-Spam-Classifier/README.md) | [`main.py`](Day-22-Naive-Bay-Spam-Classifier/main.py) | Fixed-data, hand-coded Naive Bayes-style word scoring |
+| [23](Day-23-Loss-Function/README.md) | [`main.py`](Day-23-Loss-Function/main.py) | Mean squared error and binary cross-entropy |
+| [24](Day-24-Entropy/README.md) | [`main.py`](Day-24-Entropy/main.py) | Character entropy and smoothed KL divergence |
+| [25](Day-25-Ml-Fundamentals/README.md) | [`main.py`](Day-25-Ml-Fundamentals/main.py), [`result/`](Day-25-Ml-Fundamentals/result/) | Polynomial regression and bias/variance learning exercise |
+| [26](Day-26-Repository-Review-and-Cleanup/README.md) | Documentation milestone | Repository review; no code |
+| [27](Day-27-Month-01-Final-Review/README.md) | Documentation milestone | Month-end retrospective; no code |
+
+### Python module inventory
+
+These are the checked-in Python modules, grouped by the project that owns them. `__init__.py` package files are included; 43 files total.
+
+<details>
+<summary><strong>Days 1–9 · Python, packages, tests and streaming</strong></summary>
+
+- Day 01: `Day-01-Number-guessing-game/Number.py`
+- Day 02: `Day-02-Word-Frequency-Analyzer/text_analyzer.py`
+- Day 03: `Day-03-Log-file-parser-and-json-reporter/main.py`
+- Day 04: `Day-04-Bank-Account-Management-OOP/main.py`
+- Day 05: `Day-05-Python-Modules-Packages-Testing/main.py`; `calculator/__init__.py`, `addition.py`, `division.py`, `multiplication.py`, `subtraction.py`; `tests/test_calculator.py`
+- Day 06: `Day-06-weekly-project/main.py`; `trackers/__init__.py`, `operation.py`, `statistics.py`, `storage.py`; `tests/__init__.py`, `test_operation.py`
+- Day 08: `Day-08-Large-File-Streaming-Engine/main.py`; `src/genrator.py`, `processor.py`, `storage.py`
+- Day 09: `Day-09-Smart-Function-Manager/main.py`; `decorators/__init__.py`, `manager.py`
+
+</details>
+
+<details>
+<summary><strong>Days 10–15 · scientific computing and similarity</strong></summary>
+
+- Day 10: `Day-10-Numpy-Vectorization-Benchmark/main.py`
+- Day 11: `Day-11-Pandas-Student-Dataset-Cleaner/main.py`
+- Day 12: `Day-12-Matplotlib-Profiling/main.py`
+- Day 13: `Day-13-Weekly-Project/analysis.py`, `main.py`, `vectorization.py`, `visualization.py`
+- Day 15: `Day-15-Cosine-Similarity-Search-Engine/main.py`
+
+</details>
+
+<details>
+<summary><strong>Days 16–25 · linear algebra, optimization, probability and ML</strong></summary>
+
+- Day 16: `Day-16-Matrix-and-Linear-Regression/Project-01-Matrix-Multiplication/Matrix.py`; `Project-02-Linear-Regression/Linear.py`
+- Day 17: `Day-17-Sdv-Pca/main.py`
+- Day 18: `Day-18-Calculus/main.py`
+- Day 19: `Day-19-Optimizers/main.py`
+- Day 20: `Day-20-Weekly-project/main.py`
+- Day 22: `Day-22-Naive-Bay-Spam-Classifier/main.py`
+- Day 23: `Day-23-Loss-Function/main.py`
+- Day 24: `Day-24-Entropy/main.py`
+- Day 25: `Day-25-Ml-Fundamentals/main.py`
+
+</details>
+
+## Mathematical and algorithmic notes
+
+The equations below correspond to operations found in the source. Library-backed operations are identified as such; they are not presented as hand-written kernels.
+
+### Linear algebra and regression
+
+Day 16 computes a matrix product with `numpy.matmul`:
+
+$$
+C_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj}
+$$
+
+Its regression script builds a design matrix with an intercept and solves the normal equation using `numpy.linalg.solve`:
+
+$$
+\hat{\theta} = (X^\top X)^{-1}X^\top y,\qquad \hat{y}=X\hat{\theta}
+$$
+
+The implementation solves the equivalent linear system rather than explicitly calculating a matrix inverse. For a dense design matrix with \(m\) observations and \(p\) parameters, the normal-equation construction is typically \(O(mp^2+p^3)\) time and \(O(mp+p^2)\) storage. The small checked-in example uses one feature plus an intercept and evaluates residuals on its fitting examples.
+
+Day 17 applies a rank-3 SVD reconstruction to a single \(8\times8\) image:
+
+$$
+A = U\Sigma V^\top,\qquad A_3=\sum_{i=1}^{3}\sigma_i u_i v_i^\top
+$$
+
+It separately fits scikit-learn PCA on the flattened digits dataset, projects 64 features to 10 components, and inverse-transforms a sample. Dense full SVD is typically \(O(mn\min(m,n))\); PCA fit cost depends on the selected solver and data shape, while projection to \(k\) components is typically \(O(Ndk)\) for \(N\) rows and \(d\) input features.
+
+### Gradients and optimization
+
+Day 18 checks the derivative of \(f(x,y)=x^2+3y^2+2xy\). Its numerical estimate uses central differences:
+
+$$
+\frac{\partial f}{\partial x_i}\approx
+\frac{f(x+h e_i)-f(x-h e_i)}{2h}
+$$
+
+For \(d\) coordinates, the check makes \(2d\) function evaluations (here \(d=2\)); the analytic gradient is linear in \(d\) for the shown expression.
+
+Day 19 minimizes the Rosenbrock function with four update variants:
+
+$$
+f(x,y)=(1-x)^2+100(y-x^2)^2,\qquad \theta_{t+1}=\theta_t-\eta g_t
+$$
+
+Momentum and Adam add running state; Adam uses bias-corrected first and second moments. Each run performs \(T=20{,}000\) two-dimensional updates: \(O(Td)\) computation. The script retains every loss value for plotting, so its recorded-history storage is \(O(T)\), in addition to \(O(d)\) optimizer state. The SGD branch is stochastic and has no fixed random seed.
+
+### Loss and information
+
+Day 23 calculates mean squared error and binary cross-entropy, clipping probabilities before taking logarithms:
+
+$$
+\operatorname{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2
+$$
+
+$$
+\operatorname{BCE}=-\frac{1}{n}\sum_{i=1}^{n}
+\left[y_i\log(\hat y_i)+(1-y_i)\log(1-\hat y_i)\right]
+$$
+
+Both calculations are linear in the number of array entries, \(O(n)\) time and \(O(n)\) temporary storage in this vectorized example.
+
+Day 24 counts English letters, forms empirical distributions, and computes base-2 Shannon entropy. It applies additive smoothing before the directional KL calculation:
+
+$$
+H(P)=-\sum_i P_i\log_2 P_i,\qquad
+D_{\mathrm{KL}}(P\Vert Q)=\sum_i P_i\log_2\frac{P_i}{Q_i}
+$$
+
+For a shared vocabulary of size \(V\), the count, entropy and divergence passes are \(O(L+V)\) time and \(O(V)\) frequency storage for input length \(L\). The source uses \(\alpha=0.01\) smoothing only for KL divergence.
+
+### Text and learning algorithms
+
+Day 15 uses scikit-learn `TfidfVectorizer`, `cosine_similarity`, and NumPy `argsort`; this is a library-backed sparse text workflow, not an in-repository TF-IDF implementation. Ranking \(N\) documents by sorting scores is \(O(N\log N)\) time and \(O(N)\) score/index storage.
+
+Day 22 counts tokens in six hard-coded messages and compares prior-weighted word scores. It is a small Naive Bayes-style demonstration, not a complete trained spam-classification system: its denominator is hard-coded and the scoring is not performed in log space. No maximum-likelihood-estimation (MLE) routine is implemented.
+
+Day 20 evaluates `StandardScaler → PCA → KNeighborsClassifier(n_neighbors=3)` on a stratified holdout split at five component counts. Day 25 evaluates polynomial-feature plus linear-regression pipelines for degrees 1, 3 and 15. The source defines the models and metric; their behavior and scores depend on the experiment and data.
+
+### Data structures and command-line programs
+
+The projects use Python lists for input records, session histories and optimizer loss histories; dictionaries for word counts, class counts, statistics and calculator-operation dispatch; NumPy arrays for numerical examples; Pandas DataFrames for CSV workflows; and a sparse TF-IDF feature matrix from scikit-learn. `BankAccount` is the explicit domain class. There is no custom tree, graph, heap or hash-table implementation; maps and sequences use Python's built-in types.
+
+Interactive or prompt-driven terminal programs include Days 1, 2, 4, 5, 6, 15, and 24. Days 3, 8, 9 and 22 are runnable terminal demonstrations/reports. Days 10–13 and 16–20, 23 and 25 are script-driven experiments or data workflows rather than reusable command-line interfaces.
+
+### Complexity at a glance
+
+| Operation | Time | Additional space | Implementation note |
+|---|---:|---:|---|
+| Day 02 word counting plus sorted output | \(O(S+U\log U)\) | \(O(S+U)\) | \(S\) input characters, \(U\) unique tokens; normalized text and split words are retained |
+| Day 03 full-file log count | \(O(S)\) | \(O(S)\) | \(S\) input characters; `readlines()` retains all lines |
+| Day 08 streaming log count | \(O(S)\) | \(O(1)\) counts, plus current line | \(S\) input characters; generator processes records incrementally |
+| Dense \(n\times n\) matrix product | \(O(n^3)\) | \(O(n^2)\) output | Day 16 delegates to NumPy |
+| Day 18 finite-difference gradient | \(2d\) objective calls | \(O(d)\) | Central difference, two-variable example |
+| Day 19 optimizer run | \(O(Td)\) | \(O(T+d)\) | Loss history is retained |
+| Day 23 loss evaluation | \(O(n)\) | \(O(n)\) | Vectorized NumPy expressions |
+| Day 24 entropy / KL | \(O(L+V)\) | \(O(V)\) | Character-frequency dictionaries and arrays |
+
+These are algorithm-level bounds for the described inputs, not benchmark measurements or guarantees about BLAS/scikit-learn internals.
+
+## Benchmarks and engineering trade-offs
+
+- **Day 10** times list-based and NumPy operations over one million values with `time.perf_counter()`. Dataset creation is timed separately from the operations, and a computation-only total is printed. Timings are machine- and run-dependent; the filtering comparison is not equivalent work: Python builds a filtered list, while NumPy creates a boolean mask.
+- **Day 13** compares a Python loop that creates a result list with NumPy multiplication over a one-million-element input. It measures one run without repeated trials or warm-up, and reports a measured speedup rather than a portable fixed number.
+- **Day 12** illustrates `cProfile`/`pstats` and uses `timeit` for 1,000 calls to `sum(marks)`; this is a small profiling exercise, not a comparative benchmark suite.
+- Array setup cost, data representation, allocation, warm-up, repeated trials and workload equivalence all affect conclusions. The checked-in scripts do not provide a controlled cross-machine benchmark report.
+
+## Quickstart
+
+There is **no root `requirements.txt`**. Use an isolated environment, then install only the dependencies for the project you intend to run. The commands below use the standard-library Day 08 streaming demo as a minimal first run.
+
+```bash
+git clone https://github.com/chetanaybuilder/Ai-Ml-Month-01-Python-and-Maths.git
+cd Ai-Ml-Month-01-Python-and-Maths
+python -m venv .venv
+```
+
+Activate the environment:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+Run the streaming demo from its project folder because its input/output paths are relative to the current directory:
+
+```bash
+cd Day-08-Large-File-Streaming-Engine
+python main.py
+```
+
+For a NumPy-backed example, install that project's own manifest and run it from its folder:
+
+```bash
+cd ../Day-17-Sdv-Pca
+python -m pip install -r requirements.txt
+python main.py
+```
+
+### Run the existing tests
+
+The repository has two test modules: pytest tests for the calculator package and standard-library `unittest` tests for the study tracker. Run each from its project directory:
+
+```bash
+cd ../Day-05-Python-Modules-Packages-Testing
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+```bash
+cd ../Day-06-weekly-project
+python -m unittest discover -s tests
+```
+
+### Other notable entry points
+
+From the named project directory, install the exact manifest shown and run:
+
+| Project | Install | Execute |
+|---|---|---|
+| Day 10 vectorization | `python -m pip install -r requirements.txt` | `python main.py` |
+| Day 11 student cleaner | `python -m pip install -r requirements.txt` | `python main.py` |
+| Day 12 profiling | `python -m pip install -r req.txt` | `python main.py` |
+| Day 13 weekly analysis | `python -m pip install -r requirements.txt` | Create `charts/` first, then `python main.py` |
+| Day 16 matrix / regression | `python -m pip install -r requirements.txt` | Run the two scripts linked in the Day 16 row above |
+| Day 19 optimizers | `python -m pip install -r requirement.txt` | `python main.py` |
+| Day 20 Eigenfaces | `python -m pip install -r requirements.txt` | `python main.py` |
+| Day 25 polynomial regression | `python -m pip install -r Requirement.txt` | `python main.py` |
+
+Day 20 fetches scikit-learn's Olivetti Faces dataset and may need network access on the first run. Day 12 and Day 19 display Matplotlib figures; a graphical backend may be required.
+
+For Day 13, create the output directory from the Day 13 project folder before launching the program:
+
+```bash
+python -c "from pathlib import Path; Path('charts').mkdir(exist_ok=True)"
+python main.py
+```
+
+## Verified caveats
+
+These are source/tree observations, not fixes made by this README update:
+
+1. **Day 15 input path:** `main.py` opens `data/sentences.txt`, but the tracked file is `sentences.txt` at the project root. As checked in, the script cannot find its input from the project directory without correcting that mismatch. Its print statements are also outside the result loop, so only the last ranked candidate is displayed.
+2. **Day 13 output directory:** `visualization.py` saves under `charts/`, but does not create that directory. Create it before running the weekly-project entry point.
+3. **Day 25 output mismatch:** `result/bias_variance_tradeoff.png` and `result/mse_scores.txt` are checked in, but the current `main.py` ends after a comment about saving them; it does not contain the corresponding save/write calls. It prints the calculated MSE values.
+4. **Day 10 benchmark semantics:** the filtering outputs differ (filtered Python list versus NumPy boolean mask), so treat its timings as a learning exercise, not an apples-to-apples performance claim.
+5. **Day 22 probability model:** the toy score uses a fixed denominator; it is intended to illustrate the idea, not to provide calibrated probabilities.
+6. **Day 16 evaluation:** the example reports error on the same small observations used for fitting, not held-out generalization error.
+7. **Day 03 line total:** the `Total_logs` field counts every line read, including blank lines, while the severity counters only count matching log-level lines.
+
+## Dependencies and project outputs
+
+Dependencies are recorded under each project, with naming differences preserved (`requirements.txt`, `requirements-dev.txt`, `req.txt`, `requirement.txt`, and `Requirement.txt`). Some projects use only the Python standard library. Day 23 and Day 24 import NumPy but do not have a checked-in dependency manifest.
+
+Checked-in outputs include log summaries, plots and experiment results. They are evidence from recorded runs, not reproducible guarantees across versions and machines. The Day 20 dataset is fetched by scikit-learn and is not included in the repository.
+
+## Progression
+
+| Stage | Focus | Days |
+|---|---|---|
+| Python foundations | CLI, collections, files, OOP, tests, generators and decorators | 1–9 |
+| Scientific computing | NumPy timing, Pandas cleaning, profiling and analysis | 10–13 |
+| Mathematics into ML | Similarity, matrices, SVD/PCA, gradients, optimizers and Eigenfaces | 15–20 |
+| ML concepts | Word-count scoring, losses, entropy and polynomial regression | 22–25 |
+| Review | Three recovery days and two documentation milestones | 7, 14, 21, 26–27 |
+
+<p align="center">
+  <strong>Learn the parts. Connect the math. Verify the behavior.</strong><br>
   <sub>MONTH 01 · PYTHON / MATHEMATICS / SCIENTIFIC COMPUTING / ML FOUNDATIONS</sub>
 </p>
 

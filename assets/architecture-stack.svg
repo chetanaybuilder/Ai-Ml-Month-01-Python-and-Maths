@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title description">
+  <title id="title">Month 01 isometric engineering architecture</title>
+  <desc id="description">Four layered isometric platforms show Python internals feeding numerical mathematics, data and machine-learning workflows, and observable outputs with tests.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#070b16"/>
+      <stop offset="0.55" stop-color="#101a30"/>
+      <stop offset="1" stop-color="#170e27"/>
+    </linearGradient>
+    <linearGradient id="pythonTop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#163d5a"/>
+      <stop offset="1" stop-color="#102238"/>
+    </linearGradient>
+    <linearGradient id="mathTop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#39235c"/>
+      <stop offset="1" stop-color="#21183f"/>
+    </linearGradient>
+    <linearGradient id="mlTop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#164b49"/>
+      <stop offset="1" stop-color="#12332f"/>
+    </linearGradient>
+    <linearGradient id="outputTop" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#55351e"/>
+      <stop offset="1" stop-color="#302018"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#90a8d0" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="760" rx="28" fill="url(#background)"/>
+  <rect width="1200" height="760" rx="28" fill="url(#grid)"/>
+  <circle cx="1030" cy="85" r="150" fill="#6d28d9" opacity=".08"/>
+  <circle cx="105" cy="680" r="165" fill="#06b6d4" opacity=".07"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="600" y="58" fill="#eaf4ff" font-size="25" font-weight="700" text-anchor="middle" letter-spacing="2">FROM FIRST PRINCIPLES TO EXPERIMENTS</text>
+    <text x="600" y="86" fill="#91a9ca" font-size="13" text-anchor="middle" letter-spacing="1.5">INDEPENDENT DAILY PROJECTS · CONNECTED LEARNING LAYERS</text>
+
+    <g>
+      <path d="M600 125 920 205 600 285 280 205Z" fill="url(#outputTop)" stroke="#ffb454" stroke-opacity=".9" stroke-width="2"/>
+      <path d="M280 205 600 285 600 320 280 240Z" fill="#241a18" stroke="#ffb454" stroke-opacity=".45"/>
+      <path d="M600 285 920 205 920 240 600 320Z" fill="#392518" stroke="#ffb454" stroke-opacity=".55"/>
+      <path d="M390 205 600 153 810 205 600 257Z" fill="none" stroke="#ffd08c" stroke-opacity=".17"/>
+      <text x="600" y="190" fill="#ffe1b6" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="2">LAYER 04 · OBSERVABLE OUTPUT</text>
+      <text x="600" y="220" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">Reports · plots · tests · timings</text>
+      <text x="600" y="244" fill="#d4c3ae" font-size="13" text-anchor="middle">JSON / CSV · Matplotlib · pytest · unittest</text>
+    </g>
+
+    <g>
+      <path d="M600 270 920 350 600 430 280 350Z" fill="url(#mlTop)" stroke="#5eead4" stroke-opacity=".9" stroke-width="2"/>
+      <path d="M280 350 600 430 600 465 280 385Z" fill="#102b2b" stroke="#5eead4" stroke-opacity=".45"/>
+      <path d="M600 430 920 350 920 385 600 465Z" fill="#133b36" stroke="#5eead4" stroke-opacity=".55"/>
+      <text x="600" y="337" fill="#adfff1" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="2">LAYER 03 · DATA + ML WORKFLOWS</text>
+      <text x="600" y="367" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">TF-IDF · PCA · KNN · regression</text>
+      <text x="600" y="391" fill="#b5ded8" font-size="13" text-anchor="middle">Pandas · scikit-learn · sparse text features</text>
+    </g>
+
+    <g>
+      <path d="M600 415 920 495 600 575 280 495Z" fill="url(#mathTop)" stroke="#c4a8ff" stroke-opacity=".92" stroke-width="2"/>
+      <path d="M280 495 600 575 600 610 280 530Z" fill="#201735" stroke="#c4a8ff" stroke-opacity=".45"/>
+      <path d="M600 575 920 495 920 530 600 610Z" fill="#2c1f46" stroke="#c4a8ff" stroke-opacity=".55"/>
+      <text x="600" y="482" fill="#e0d0ff" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="2">LAYER 02 · MATHEMATICS + ARRAYS</text>
+      <text x="600" y="512" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">Matrices · gradients · optimizers</text>
+      <text x="600" y="536" fill="#c8bce0" font-size="13" text-anchor="middle">NumPy · losses · entropy · KL divergence</text>
+    </g>
+
+    <g>
+      <path d="M600 560 920 640 600 720 280 640Z" fill="url(#pythonTop)" stroke="#35d9ff" stroke-opacity=".95" stroke-width="2"/>
+      <path d="M280 640 600 720 600 755 280 675Z" fill="#0d1b2c" stroke="#35d9ff" stroke-opacity=".45"/>
+      <path d="M600 720 920 640 920 675 600 755Z" fill="#102941" stroke="#35d9ff" stroke-opacity=".55"/>
+      <text x="600" y="627" fill="#a5f2ff" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="2">LAYER 01 · PYTHON FOUNDATIONS</text>
+      <text x="600" y="657" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">CLI · modules · data structures</text>
+      <text x="600" y="681" fill="#b7d3e2" font-size="13" text-anchor="middle">Files · JSON · OOP · generators · decorators</text>
+    </g>
+
+    <g fill="none" stroke="#8edfff" stroke-width="2" opacity=".8" filter="url(#glow)">
+      <path d="M956 650V600"/>
+      <path d="M956 505V455"/>
+      <path d="M956 360V310"/>
+      <path d="m950 316 6-10 6 10"/>
+      <path d="m950 461 6-10 6 10"/>
+      <path d="m950 606 6-10 6 10"/>
+    </g>
+    <text x="1008" y="473" fill="#9ab2cf" font-size="12" text-anchor="middle" transform="rotate(-90 1008 473)" letter-spacing="2">IMPLEMENT · MEASURE · VERIFY</text>
+  </g>
+</svg>
